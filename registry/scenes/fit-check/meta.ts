@@ -1,0 +1,37 @@
+import type { ItemMeta } from '../../types';
+
+export const meta: ItemMeta = {
+  name: 'video-fit-check',
+  title: 'Fit check',
+  description: 'A bar grows past the edge of its box and the part that does not fit turns red.',
+  kind: 'scene',
+  category: 'explainers',
+  access: 'free',
+  order: 1,
+  frames: 70,
+  poster: 40,
+  component: 'FitCheck',
+  dependencies: ['remotion', 'zod'],
+  registryDependencies: ['video-lib'],
+  files: [{ source: 'fit-check.tsx', target: 'src/pixikit/fit-check.tsx' }],
+  props: [
+    { name: 'title', type: 'string', default: 'Does it fit?', description: 'Question over the box.', group: 'Content', control: { type: 'text' } },
+    { name: 'limitLabel', type: 'string', default: 'Caption limit · 280', description: 'Small line that names the limit.', group: 'Content', control: { type: 'text' } },
+    { name: 'barLabel', type: 'string', default: 'Your caption', description: 'Text inside the bar.', group: 'Content', control: { type: 'text' } },
+    { name: 'overLabel', type: 'string', default: 'Too long', description: 'Tag under the part that runs over. Empty hides it.', group: 'Content', control: { type: 'text' } },
+    { name: 'limitWidth', type: 'number', default: 540, description: 'Width of the dashed limit box.', group: 'Look', control: { type: 'slider', min: 300, max: 620, step: 10, unit: 'px' } },
+    { name: 'ratio', type: 'number', default: 1.62, description: 'Length of the bar against the limit. Over 1 it runs out of the box.', group: 'Content', control: { type: 'slider', min: 0.4, max: 1.65, step: 0.01, unit: 'x' } },
+    { name: 'duration', type: 'number', default: 70, description: 'Length of the scene in frames.', group: 'Timing', control: { type: 'slider', min: 45, max: 150, step: 5, unit: 'f' } },
+    { name: 'growAt', type: 'number', default: 4, description: 'Frame the bar starts to grow on.', group: 'Timing', control: { type: 'slider', min: 0, max: 30, step: 1, unit: 'f' } },
+    { name: 'growFrames', type: 'number', default: 18, description: 'How many frames the bar takes to grow.', group: 'Timing', control: { type: 'slider', min: 6, max: 60, step: 1, unit: 'f' } },
+    { name: 'theme', type: "'paper' | 'navy' | 'ink' | 'mint' | 'white'", default: 'paper', description: 'Background, text and line colors of the scene.', group: 'Look', control: { type: 'theme' } },
+    { name: 'accent', type: 'string', default: '#1e88ff', description: 'The bar and the caption keyword.', group: 'Look', control: { type: 'color' } },
+    { name: 'overColor', type: 'string', default: '#e53935', description: 'Color of the part that does not fit.', group: 'Look', control: { type: 'color' } },
+    { name: 'speaker', type: 'string', default: '', description: 'Speaker clip or photo in the bottom panel. Leave it empty to hide the panel.', group: 'Media', control: { type: 'file' } },
+    { name: 'caption', type: 'string', default: 'it is too long', description: 'Caption line on the seam.', group: 'Caption', control: { type: 'text' } },
+    { name: 'keyword', type: 'string', default: 'too long', description: 'Words of the caption that get the pill.', group: 'Caption', control: { type: 'text' } },
+    { name: 'showCaption', type: 'boolean', default: true, description: 'Shows the caption line.', group: 'Caption', control: { type: 'switch' } },
+  ],
+  prompt:
+    'Add the PixiKit video scene "video-fit-check" to this Remotion project, 70 frames at 30 fps. Put the question in title, name the limit in limitLabel and the thing measured in barLabel, and set ratio to how far it runs past the limit (1 is an exact fit). Pass the speaker clip as speaker.',
+};

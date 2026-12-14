@@ -1,0 +1,37 @@
+import type { ItemMeta } from '../../types';
+
+export const meta: ItemMeta = {
+  name: 'video-chapter-dial',
+  title: 'Chapter dial',
+  description: 'A wheel turns one step to the next chapter while the number in its hub rolls over.',
+  kind: 'scene',
+  category: 'hooks',
+  access: 'free',
+  order: 2,
+  frames: 60,
+  poster: 44,
+  component: 'ChapterDial',
+  dependencies: ['remotion', 'zod'],
+  registryDependencies: ['video-lib'],
+  files: [{ source: 'chapter-dial.tsx', target: 'src/pixikit/chapter-dial.tsx' }],
+  props: [
+    { name: 'title', type: 'string', default: 'Step number', description: 'The line above the wheel.', group: 'Content', control: { type: 'text' } },
+    { name: 'word', type: 'string', default: 'One', description: 'The number as a word, in the pill. Empty hides the pill.', group: 'Content', control: { type: 'text' } },
+    { name: 'number', type: 'number', default: 1, description: 'The chapter the wheel turns to.', group: 'Content', control: { type: 'slider', min: 1, max: 12, step: 1 } },
+    { name: 'steps', type: 'number', default: 5, description: 'How many tiles the wheel has.', group: 'Content', control: { type: 'slider', min: 3, max: 12, step: 1 } },
+    { name: 'label', type: 'string', default: 'Write the post', description: 'The chapter name under the wheel.', group: 'Content', control: { type: 'text' } },
+    { name: 'colors', type: 'string[]', default: ['#f5a524', '#30a46c', '#8e4ec6', '#e5484d', '#111111'], description: 'Tile colors, in order around the wheel.', group: 'Look', control: { type: 'colors' } },
+    { name: 'showNumbers', type: 'boolean', default: false, description: 'Prints each tile number on its tile.', group: 'Look', control: { type: 'switch' } },
+    { name: 'duration', type: 'number', default: 60, description: 'Length of the scene in frames.', group: 'Timing', control: { type: 'slider', min: 45, max: 180, step: 5, unit: 'f' } },
+    { name: 'turnStart', type: 'number', default: 8, description: 'Frame the wheel starts to turn on.', group: 'Timing', control: { type: 'slider', min: 0, max: 60, step: 1, unit: 'f' } },
+    { name: 'turnFrames', type: 'number', default: 22, description: 'How long the turn takes.', group: 'Timing', control: { type: 'slider', min: 6, max: 60, step: 1, unit: 'f' } },
+    { name: 'overshoot', type: 'number', default: 1.6, description: 'How far the wheel swings past its stop before it settles.', group: 'Timing', control: { type: 'slider', min: 0, max: 4, step: 0.1 } },
+    { name: 'theme', type: "'paper' | 'navy' | 'ink' | 'mint' | 'white'", default: 'paper', description: 'Background, text and line colors of the scene.', group: 'Look', control: { type: 'theme' } },
+    { name: 'accent', type: 'string', default: '#1e88ff', description: 'The hub, the word pill and the caption keyword.', group: 'Look', control: { type: 'color' } },
+    { name: 'caption', type: 'string', default: 'first, write it once', description: 'Caption line under the chapter name.', group: 'Caption', control: { type: 'text' } },
+    { name: 'keyword', type: 'string', default: 'write it once', description: 'Word of the caption that gets the pill.', group: 'Caption', control: { type: 'text' } },
+    { name: 'showCaption', type: 'boolean', default: true, description: 'Shows the caption line.', group: 'Caption', control: { type: 'switch' } },
+  ],
+  prompt:
+    'Add the PixiKit video scene "video-chapter-dial" to this Remotion project, 60 frames at 30 fps. Set number to the chapter that is starting and steps to how many chapters the video has, write the chapter name in label and the spoken number in word.',
+};

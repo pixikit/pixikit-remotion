@@ -1,0 +1,36 @@
+import type { ItemMeta } from '../../types';
+
+export const meta: ItemMeta = {
+  name: 'video-tick-list',
+  title: 'Tick list',
+  description: 'A checklist appears row by row, then each tick draws itself and its row dims to done.',
+  kind: 'scene',
+  category: 'lists',
+  access: 'free',
+  order: 2,
+  frames: 72,
+  poster: 56,
+  component: 'TickList',
+  dependencies: ['remotion', 'zod'],
+  registryDependencies: ['video-lib'],
+  files: [{ source: 'tick-list.tsx', target: 'src/pixikit/tick-list.tsx' }],
+  props: [
+    { name: 'title', type: 'string', default: 'Ready to publish', description: 'Heading of the card.', group: 'Content', control: { type: 'text' } },
+    { name: 'items', type: 'string[]', default: ['Caption written', 'Image attached', 'Time picked'], description: 'One row per entry.', group: 'Content', control: { type: 'list' } },
+    { name: 'tickColor', type: 'string', default: '#2ecc71', description: 'Color of the tick circles.', group: 'Look', control: { type: 'color' } },
+    { name: 'strike', type: 'boolean', default: true, description: 'Strikes a row through once it is ticked.', group: 'Look', control: { type: 'switch' } },
+    { name: 'duration', type: 'number', default: 72, description: 'Length of the scene in frames.', group: 'Timing', control: { type: 'slider', min: 45, max: 180, step: 5, unit: 'f' } },
+    { name: 'rowStart', type: 'number', default: 4, description: 'Frame the first row comes in on.', group: 'Timing', control: { type: 'slider', min: 0, max: 30, step: 1, unit: 'f' } },
+    { name: 'rowStagger', type: 'number', default: 4, description: 'Frames between one row and the next.', group: 'Timing', control: { type: 'slider', min: 0, max: 20, step: 1, unit: 'f' } },
+    { name: 'ticksAt', type: 'number', default: 20, description: 'Frame the first tick lands on.', group: 'Timing', control: { type: 'slider', min: 0, max: 120, step: 1, unit: 'f' } },
+    { name: 'tickStagger', type: 'number', default: 12, description: 'Frames between one tick and the next.', group: 'Timing', control: { type: 'slider', min: 0, max: 40, step: 1, unit: 'f' } },
+    { name: 'tickFrames', type: 'number', default: 7, description: 'How long one tick takes to pop and draw.', group: 'Timing', control: { type: 'slider', min: 2, max: 20, step: 1, unit: 'f' } },
+    { name: 'theme', type: "'paper' | 'navy' | 'ink' | 'mint' | 'white'", default: 'ink', description: 'Background, text and line colors of the scene.', group: 'Look', control: { type: 'theme' } },
+    { name: 'accent', type: 'string', default: '#1e88ff', description: 'The caption keyword.', group: 'Look', control: { type: 'color' } },
+    { name: 'caption', type: 'string', default: 'every box ticked', description: 'Caption line under the card.', group: 'Caption', control: { type: 'text' } },
+    { name: 'keyword', type: 'string', default: 'ticked', description: 'Word of the caption that gets the pill.', group: 'Caption', control: { type: 'text' } },
+    { name: 'showCaption', type: 'boolean', default: true, description: 'Shows the caption line.', group: 'Caption', control: { type: 'switch' } },
+  ],
+  prompt:
+    'Add the PixiKit video scene "video-tick-list" to this Remotion project, 72 frames at 30 fps. Pass the checklist as items and its heading as title. Space the ticks to the voice-over with ticksAt and tickStagger.',
+};

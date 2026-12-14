@@ -1,0 +1,36 @@
+import type { ItemMeta } from '../../types';
+
+export const meta: ItemMeta = {
+  name: 'video-laptop-open',
+  title: 'Laptop open',
+  description: 'A drawn laptop opens its lid, the screen lights with the screenshot, then the stat lands under it.',
+  kind: 'scene',
+  category: 'screens',
+  access: 'free',
+  order: 2,
+  frames: 80,
+  poster: 62,
+  component: 'LaptopOpen',
+  dependencies: ['remotion', 'zod'],
+  registryDependencies: ['video-lib'],
+  files: [{ source: 'laptop-open.tsx', target: 'src/pixikit/laptop-open.tsx' }],
+  props: [
+    { name: 'screen', type: 'string', default: '', description: 'Screenshot on the laptop screen.', group: 'Media', control: { type: 'file' } },
+    { name: 'stat', type: 'string', default: 'This week', description: 'Big line under the laptop.', group: 'Content', control: { type: 'text' } },
+    { name: 'statSub', type: 'string', default: '', description: 'Second, smaller line under the stat. Empty hides it.', group: 'Content', control: { type: 'text' } },
+    { name: 'laptopWidth', type: 'number', default: 840, description: 'Width of the laptop on the 1080 wide stage.', group: 'Look', control: { type: 'slider', min: 600, max: 930, step: 10, unit: 'px' } },
+    { name: 'duration', type: 'number', default: 80, description: 'Length of the scene in frames.', group: 'Timing', control: { type: 'slider', min: 45, max: 180, step: 5, unit: 'f' } },
+    { name: 'openAt', type: 'number', default: 2, description: 'Frame the lid starts to open on.', group: 'Timing', control: { type: 'slider', min: 0, max: 60, step: 1, unit: 'f' } },
+    { name: 'openFrames', type: 'number', default: 14, description: 'How many frames the lid takes to open.', group: 'Timing', control: { type: 'slider', min: 6, max: 40, step: 1, unit: 'f' } },
+    { name: 'statAt', type: 'number', default: 44, description: 'Frame the stat lands on.', group: 'Timing', control: { type: 'slider', min: 10, max: 160, step: 1, unit: 'f' } },
+    { name: 'subDelay', type: 'number', default: 5, description: 'Frames between the stat and its second line.', group: 'Timing', control: { type: 'slider', min: 0, max: 20, step: 1, unit: 'f' } },
+    { name: 'theme', type: "'paper' | 'navy' | 'ink' | 'mint' | 'white'", default: 'navy', description: 'Background, text and line colors of the scene.', group: 'Look', control: { type: 'theme' } },
+    { name: 'accent', type: 'string', default: '#1e88ff', description: 'The second line on light themes and the caption keyword.', group: 'Look', control: { type: 'color' } },
+    { name: 'bodyColor', type: 'string', default: '#b9bdc3', description: 'Color of the laptop lid.', group: 'Look', control: { type: 'color' } },
+    { name: 'caption', type: 'string', default: 'planned in FoPost', description: 'Caption line under the stat.', group: 'Caption', control: { type: 'text' } },
+    { name: 'keyword', type: 'string', default: 'FoPost', description: 'Word of the caption that gets the pill.', group: 'Caption', control: { type: 'text' } },
+    { name: 'showCaption', type: 'boolean', default: true, description: 'Shows the caption line.', group: 'Caption', control: { type: 'switch' } },
+  ],
+  prompt:
+    'Add the PixiKit video scene "video-laptop-open" to this Remotion project, 80 frames at 30 fps. Pass the screenshot as screen, put the big line in stat and an optional second line in statSub.',
+};

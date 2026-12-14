@@ -1,0 +1,37 @@
+import type { ItemMeta } from '../../types';
+
+export const meta: ItemMeta = {
+  name: 'video-trend-line',
+  title: 'Trend line',
+  description: 'A smooth line graph that draws itself, with optional grid, dots and a soft fill.',
+  kind: 'effect',
+  category: 'numbers',
+  access: 'free',
+  order: 4,
+  frames: 90,
+  poster: 70,
+  component: 'TrendLine',
+  dependencies: ['remotion', 'zod'],
+  registryDependencies: ['video-lib'],
+  files: [{ source: 'trend-line.tsx', target: 'src/pixikit/trend-line.tsx' }],
+  props: [
+    { name: 'data', type: '{ label: string; value: number }[]', default: [{ label: 'Mon', value: 120 }, { label: 'Tue', value: 96 }, { label: 'Wed', value: 188 }, { label: 'Thu', value: 164 }, { label: 'Fri', value: 236 }, { label: 'Sat', value: 214 }, { label: 'Sun', value: 292 }], description: 'The points, left to right.', group: 'Content', control: null },
+    { name: 'lineColor', type: 'string', default: '#1e88ff', description: 'Colour of the line.', group: 'Look', control: { type: 'color' } },
+    { name: 'dotColor', type: 'string', default: '#1e88ff', description: 'Colour of the dots.', group: 'Look', control: { type: 'color' } },
+    { name: 'gridColor', type: 'string', default: 'rgba(255,255,255,0.12)', description: 'Colour of the grid.', group: 'Look', control: { type: 'color' } },
+    { name: 'width', type: 'number', default: 90, description: 'Width of the graph, in % of the frame.', group: 'Look', control: { type: 'slider', min: 30, max: 100, step: 1, unit: '%' } },
+    { name: 'height', type: 'number', default: 300, description: 'Height of the graph.', group: 'Look', control: { type: 'slider', min: 200, max: 500, step: 10, unit: 'px' } },
+    { name: 'drawFrames', type: 'number', default: 60, description: 'Frames the line takes to draw.', group: 'Timing', control: { type: 'slider', min: 6, max: 180, step: 1, unit: 'f' } },
+    { name: 'showGrid', type: 'boolean', default: true, description: 'Draws the grid behind the line.', group: 'Look', control: { type: 'switch' } },
+    { name: 'gridStyle', type: "'solid' | 'dashed' | 'dotted'", default: 'solid', description: 'Stroke of the grid lines.', group: 'Look', control: { type: 'select', options: ['solid', 'dashed', 'dotted'], labels: ['Solid', 'Dashed', 'Dotted'] } },
+    { name: 'gridLines', type: "'vertical' | 'horizontal' | 'both'", default: 'both', description: 'Which grid lines are drawn.', group: 'Look', control: { type: 'select', options: ['vertical', 'horizontal', 'both'], labels: ['Vertical', 'Horizontal', 'Both'] } },
+    { name: 'gridLineThickness', type: 'number', default: 1, description: 'Thickness of the grid lines.', group: 'Look', control: { type: 'slider', min: 0.5, max: 3, step: 0.5, unit: 'px' } },
+    { name: 'showDots', type: 'boolean', default: true, description: 'Draws a dot on every point.', group: 'Look', control: { type: 'switch' } },
+    { name: 'dotSize', type: 'number', default: 6, description: 'Dot size.', group: 'Look', control: { type: 'slider', min: 3, max: 12, step: 1, unit: 'px' } },
+    { name: 'curved', type: 'boolean', default: true, description: 'Smooth curve instead of straight segments.', group: 'Look', control: { type: 'switch' } },
+    { name: 'gradientFade', type: 'boolean', default: false, description: 'Fills the area under the line with a fading colour.', group: 'Look', control: { type: 'switch' } },
+    { name: 'graphLineThickness', type: 'number', default: 3, description: 'Thickness of the line.', group: 'Look', control: { type: 'slider', min: 1, max: 6, step: 0.5, unit: 'px' } },
+  ],
+  prompt:
+    'Use the PixiKit video effect "video-trend-line" for a line graph that draws itself: <TrendLine {...trendLineDefaults} data={[{ label: "Mon", value: 120 }, { label: "Tue", value: 96 }]} />. drawFrames times the draw; gradientFade, showDots and the grid props set the look.',
+};

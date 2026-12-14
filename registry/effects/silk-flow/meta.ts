@@ -1,0 +1,38 @@
+import type { ItemMeta } from '../../types';
+
+export const meta: ItemMeta = {
+  name: 'video-silk-flow',
+  title: 'Silk flow',
+  description: 'Flowing silk with glossy folds that sway across the frame.',
+  kind: 'effect',
+  category: 'backgrounds',
+  access: 'free',
+  order: 4,
+  frames: 120,
+  poster: 70,
+  component: 'SilkFlow',
+  dependencies: ['remotion', 'zod'],
+  registryDependencies: ['video-lib'],
+  files: [{ source: 'silk-flow.tsx', target: 'src/pixikit/silk-flow.tsx' }],
+  props: [
+    { name: 'preset', type: "'satin' | 'classic' | 'champagne' | 'midnight' | 'emerald' | 'graphite' | 'velvet'", default: 'satin', description: 'A starting look; any prop you pass yourself overrides the preset value.', group: 'Look', control: { type: 'select', options: ['satin', 'classic', 'champagne', 'midnight', 'emerald', 'graphite', 'velvet'] } },
+    { name: 'color', type: 'string', default: '#7B7481', description: 'Fabric color.', group: 'Look', control: { type: 'color' } },
+    { name: 'sheenColor', type: 'string', default: '#ffffff', description: 'Color mixed into the highlights.', group: 'Look', control: { type: 'color' } },
+    { name: 'speed', type: 'number', default: 5, description: 'Flow speed of the folds; 0 holds them still.', group: 'Timing', control: { type: 'slider', min: 0, max: 20, step: 0.1 } },
+    { name: 'scale', type: 'number', default: 1, description: 'Fold density; higher values fit more folds in.', group: 'Look', control: { type: 'slider', min: 0.3, max: 3, step: 0.05 } },
+    { name: 'rotation', type: 'number', default: 0, description: 'Direction of the folds, in radians.', group: 'Look', control: { type: 'slider', min: 0, max: 6.28, step: 0.01 } },
+    { name: 'noiseIntensity', type: 'number', default: 1.5, description: 'Amount of fine grain on the fabric.', group: 'Look', control: { type: 'slider', min: 0, max: 5, step: 0.1 } },
+    { name: 'sheen', type: 'number', default: 0.5, description: 'Strength of the highlights on the fold ridges.', group: 'Look', control: { type: 'slider', min: 0, max: 1.5, step: 0.05 } },
+    { name: 'depth', type: 'number', default: 0.5, description: 'Shading of the creases: 0 is flat, 1 is deep.', group: 'Look', control: { type: 'slider', min: 0, max: 1, step: 0.05 } },
+    { name: 'glow', type: 'number', default: 0.3, description: 'Soft glow around the bright parts.', group: 'Look', control: { type: 'slider', min: 0, max: 1, step: 0.05 } },
+    { name: 'ripple', type: 'number', default: 1, description: 'Small ripples inside the folds; 0 removes them.', group: 'Look', control: { type: 'slider', min: 0, max: 3, step: 0.05 } },
+    { name: 'wave', type: 'number', default: 1, description: 'Sideways sway of the folds.', group: 'Look', control: { type: 'slider', min: 0, max: 4, step: 0.05 } },
+    { name: 'variation', type: 'number', default: 0, description: 'Seed for the shape; each whole number gives another arrangement.', group: 'Look', control: { type: 'slider', min: 0, max: 20, step: 1 } },
+    { name: 'intro', type: 'boolean', default: true, description: 'The folds lift out of the dark over the first second and a half.', group: 'Timing', control: { type: 'switch' } },
+    { name: 'fade', type: 'number', default: 0, description: 'Fades the edges of the frame to transparent, 0 to 1.', group: 'Look', control: { type: 'slider', min: 0, max: 1, step: 0.05 } },
+    { name: 'lightMode', type: 'boolean', default: false, description: 'Pale fabric with white highlights, for light scenes.', group: 'Look', control: { type: 'switch' } },
+    { name: 'loopFrames', type: 'number', default: 0, description: 'Makes the motion repeat exactly every this many frames. 0 leaves it free.', group: 'Timing', control: { type: 'slider', min: 0, max: 600, step: 30, unit: 'f' } },
+  ],
+  prompt:
+    'Put the PixiKit video background "video-silk-flow" behind the scene content: <SilkFlow {...silkFlowDefaults}> with the content as children. preset picks a fabric; color and sheenColor tint it; sheen, depth and glow set the gloss. Render with --gl=angle.',
+};

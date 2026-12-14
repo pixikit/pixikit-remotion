@@ -1,0 +1,37 @@
+import type { ItemMeta } from '../../types';
+
+export const meta: ItemMeta = {
+  name: 'video-signal-glitch',
+  title: 'Signal glitch',
+  description: 'A headline with a broken signal: slices slide apart, color channels split, a scan line passes or letters turn to noise.',
+  kind: 'effect',
+  category: 'text',
+  access: 'free',
+  order: 11,
+  frames: 75,
+  poster: 23,
+  component: 'SignalGlitch',
+  dependencies: ['remotion', 'zod'],
+  registryDependencies: ['video-lib'],
+  files: [{ source: 'signal-glitch.tsx', target: 'src/pixikit/signal-glitch.tsx' }],
+  props: [
+    { name: 'text', type: 'string', default: 'Publish\neverywhere', description: 'The headline. A line break starts a new line.', group: 'Content', control: { type: 'text' } },
+    { name: 'mode', type: "'slices' | 'rgb' | 'scan' | 'noise'", default: 'slices', description: 'Kind of glitch.', group: 'Look', control: { type: 'select', options: ['slices', 'rgb', 'scan', 'noise'], labels: ['Slices', 'Color split', 'Scan line', 'Noise'] } },
+    { name: 'delay', type: 'number', default: 0, description: 'Frame the glitch starts on.', group: 'Timing', control: { type: 'slider', min: 0, max: 300, step: 1, unit: 'f' } },
+    { name: 'burstDuration', type: 'number', default: 0, description: 'How long the glitch lasts. 0 keeps it going.', group: 'Timing', control: { type: 'slider', min: 0, max: 300, step: 1, unit: 'f' } },
+    { name: 'speed', type: 'number', default: 0.5, description: 'Time between two jolts. Lower is faster.', group: 'Timing', control: { type: 'slider', min: 0.05, max: 2, step: 0.05 } },
+    { name: 'intensity', type: 'number', default: 0.5, description: 'How often and how hard the text breaks.', group: 'Look', control: { type: 'slider', min: 0, max: 1, step: 0.05 } },
+    { name: 'flicker', type: 'boolean', default: false, description: 'Dims the text on some jolts.', group: 'Look', control: { type: 'switch' } },
+    { name: 'offset', type: 'number', default: 16, description: 'How far the broken parts slide, for a 1080 wide frame.', group: 'Look', control: { type: 'slider', min: 0, max: 60, step: 1, unit: 'px' } },
+    { name: 'skew', type: 'number', default: 0, description: 'How far the text leans on a jolt.', group: 'Look', control: { type: 'slider', min: 0, max: 20, step: 0.5, unit: 'deg' } },
+    { name: 'enableShadows', type: 'boolean', default: true, description: 'Colors the edges of the broken parts.', group: 'Look', control: { type: 'switch' } },
+    { name: 'shadowColors', type: 'string[]', default: ['#ff0000', '#00ffff'], description: 'The two colors of the split.', group: 'Look', control: { type: 'colors' } },
+    { name: 'y', type: 'number', default: 44, description: 'Where the centre of the text sits, as a percent of the frame height.', group: 'Look', control: { type: 'slider', min: 5, max: 95, step: 1, unit: '%' } },
+    { name: 'fontSize', type: 'number', default: 150, description: 'Text size for a 1080 wide frame.', group: 'Look', control: { type: 'slider', min: 40, max: 260, step: 2, unit: 'px' } },
+    { name: 'fontWeight', type: 'number', default: 800, description: 'Weight of the type.', group: 'Look', control: { type: 'slider', min: 400, max: 800, step: 100 } },
+    { name: 'color', type: 'string', default: '#ffffff', description: 'Color of the text.', group: 'Look', control: { type: 'color' } },
+    { name: 'seed', type: 'number', default: 1, description: 'Seed of the random choices. The same seed always renders the same frames.', group: 'Look', control: { type: 'slider', min: 0, max: 999, step: 1 } },
+  ],
+  prompt:
+    'Add the PixiKit video text effect "video-signal-glitch" on a short, heavy headline. For a hit on a cut, set delay to the cut frame and burstDuration to about 12 frames; leave burstDuration at 0 for a title that keeps glitching.',
+};

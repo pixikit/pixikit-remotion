@@ -1,0 +1,37 @@
+import type { ItemMeta } from '../../types';
+
+export const meta: ItemMeta = {
+  name: 'video-letter-cascade',
+  title: 'Letter cascade',
+  description: 'A headline that arrives piece by piece: letters, words or lines rise, fade, blur, flip, pop, skew or wave into place.',
+  kind: 'effect',
+  category: 'text',
+  access: 'free',
+  order: 1,
+  frames: 110,
+  poster: 34,
+  component: 'LetterCascade',
+  dependencies: ['remotion', 'zod'],
+  registryDependencies: ['video-lib'],
+  files: [{ source: 'letter-cascade.tsx', target: 'src/pixikit/letter-cascade.tsx' }],
+  props: [
+    { name: 'text', type: 'string', default: 'Plan every post\nin one calendar', description: 'The headline. A line break starts a new line.', group: 'Content', control: { type: 'text' } },
+    { name: 'effect', type: "'rise' | 'fade' | 'blur' | 'flip' | 'pop' | 'skew' | 'wave'", default: 'rise', description: 'How each piece arrives.', group: 'Look', control: { type: 'select', options: ['rise', 'fade', 'blur', 'flip', 'pop', 'skew', 'wave'], labels: ['Rise', 'Fade', 'Blur', 'Flip', 'Pop', 'Skew', 'Wave'] } },
+    { name: 'splitType', type: "'chars' | 'words' | 'lines'", default: 'chars', description: 'What counts as one piece.', group: 'Look', control: { type: 'select', options: ['chars', 'words', 'lines'], labels: ['Letters', 'Words', 'Lines'] } },
+    { name: 'staggerFrom', type: "'start' | 'center' | 'end' | 'edges' | 'random'", default: 'start', description: 'Where the cascade begins.', group: 'Timing', control: { type: 'select', options: ['start', 'center', 'end', 'edges', 'random'], labels: ['Start', 'Center', 'End', 'Edges', 'Random'] } },
+    { name: 'delay', type: 'number', default: 6, description: 'Frame the first piece starts on.', group: 'Timing', control: { type: 'slider', min: 0, max: 120, step: 1, unit: 'f' } },
+    { name: 'stagger', type: 'number', default: 1.5, description: 'Frames between one piece and the next.', group: 'Timing', control: { type: 'slider', min: 0, max: 12, step: 0.5, unit: 'f' } },
+    { name: 'duration', type: 'number', default: 36, description: 'How many frames one piece takes to arrive.', group: 'Timing', control: { type: 'slider', min: 4, max: 90, step: 1, unit: 'f' } },
+    { name: 'loop', type: 'boolean', default: false, description: 'Plays in, holds, plays out and starts again.', group: 'Timing', control: { type: 'switch' } },
+    { name: 'loopDelay', type: 'number', default: 45, description: 'How long the full headline holds in a loop.', group: 'Timing', control: { type: 'slider', min: 0, max: 150, step: 1, unit: 'f' } },
+    { name: 'mask', type: 'boolean', default: false, description: 'Clips each piece to its own line, so it rises out of nothing.', group: 'Look', control: { type: 'switch' } },
+    { name: 'y', type: 'number', default: 44, description: 'Where the centre of the text sits, as a percent of the frame height.', group: 'Look', control: { type: 'slider', min: 5, max: 95, step: 1, unit: '%' } },
+    { name: 'fontSize', type: 'number', default: 118, description: 'Text size for a 1080 wide frame.', group: 'Look', control: { type: 'slider', min: 40, max: 260, step: 2, unit: 'px' } },
+    { name: 'fontWeight', type: 'number', default: 800, description: 'Weight of the type.', group: 'Look', control: { type: 'slider', min: 400, max: 800, step: 100 } },
+    { name: 'color', type: 'string', default: '#ffffff', description: 'Color of the text.', group: 'Look', control: { type: 'color' } },
+    { name: 'accentColor', type: 'string', default: '', description: 'Color a piece arrives in before it settles to the text color. Empty turns it off.', group: 'Look', control: { type: 'color' } },
+    { name: 'seed', type: 'number', default: 1, description: 'Seed of the random choices. The same seed always renders the same frames.', group: 'Look', control: { type: 'slider', min: 0, max: 999, step: 1 } },
+  ],
+  prompt:
+    'Add the PixiKit video text effect "video-letter-cascade" for the headline. Pick the effect and splitType that fit the pace: letters with rise for a title, words with blur for a sentence. Keep stagger between 1 and 3 frames for letters and 3 to 6 for words, and set delay to the frame the headline should start on.',
+};

@@ -1,0 +1,38 @@
+import type { ItemMeta } from '../../types';
+
+export const meta: ItemMeta = {
+  name: 'video-plasma-field',
+  title: 'Plasma field',
+  description: 'Veils of plasma light that twist and fold like satin.',
+  kind: 'effect',
+  category: 'backgrounds',
+  access: 'free',
+  order: 8,
+  frames: 120,
+  poster: 70,
+  component: 'PlasmaField',
+  dependencies: ['remotion', 'zod'],
+  registryDependencies: ['video-lib'],
+  files: [{ source: 'plasma-field.tsx', target: 'src/pixikit/plasma-field.tsx' }],
+  props: [
+    { name: 'preset', type: "'silver' | 'copper' | 'ocean' | 'jade' | 'vortex'", default: 'silver', description: 'A starting look; any prop you pass yourself overrides the preset value.', group: 'Look', control: { type: 'select', options: ['silver', 'copper', 'ocean', 'jade', 'vortex'] } },
+    { name: 'color', type: 'string', default: '#a6a3b8', description: 'Plasma color; the highlights come from it.', group: 'Look', control: { type: 'color' } },
+    { name: 'speed', type: 'number', default: 1, description: 'Animation speed; 0 stops the motion.', group: 'Timing', control: { type: 'slider', min: 0, max: 3, step: 0.05 } },
+    { name: 'direction', type: "'forward' | 'reverse' | 'pingpong'", default: 'forward', description: 'Flow direction: forward, reverse, or back and forth.', group: 'Look', control: { type: 'select', options: ['forward', 'reverse', 'pingpong'] } },
+    { name: 'scale', type: 'number', default: 1, description: 'Zoom; higher values move closer.', group: 'Look', control: { type: 'slider', min: 0.5, max: 2, step: 0.05 } },
+    { name: 'twist', type: 'number', default: 1, description: 'How tightly the veils spiral.', group: 'Look', control: { type: 'slider', min: 0, max: 2.5, step: 0.05 } },
+    { name: 'wave', type: 'number', default: 1, description: 'Ripple along the veils.', group: 'Look', control: { type: 'slider', min: 0, max: 2.5, step: 0.05 } },
+    { name: 'softness', type: 'number', default: 0.5, description: 'Edge softness of the veils: 0 crisp, 1 mist.', group: 'Look', control: { type: 'slider', min: 0, max: 1, step: 0.05 } },
+    { name: 'shine', type: 'number', default: 1, description: 'Strength of the bright fold lines.', group: 'Look', control: { type: 'slider', min: 0, max: 3, step: 0.05 } },
+    { name: 'brightness', type: 'number', default: 1, description: 'Overall brightness.', group: 'Look', control: { type: 'slider', min: 0.3, max: 2, step: 0.05 } },
+    { name: 'grain', type: 'number', default: 0.04, description: 'Amount of film grain.', group: 'Look', control: { type: 'slider', min: 0, max: 0.15, step: 0.01 } },
+    { name: 'intro', type: 'boolean', default: true, description: 'The plasma fades in while untwisting over the first second and a half.', group: 'Timing', control: { type: 'switch' } },
+    { name: 'fade', type: 'number', default: 0, description: 'Fades the edges of the frame to transparent, 0 to 1.', group: 'Look', control: { type: 'slider', min: 0, max: 1, step: 0.05 } },
+    { name: 'opacity', type: 'number', default: 1, description: 'Opacity of the whole effect, 0 to 1.', group: 'Look', control: { type: 'slider', min: 0, max: 1, step: 0.05 } },
+    { name: 'lightMode', type: 'boolean', default: false, description: 'Tinted satin on white, for light scenes.', group: 'Look', control: { type: 'switch' } },
+    { name: 'seed', type: 'number', default: 0, description: 'Starts the motion from another moment.', group: 'Look', control: { type: 'slider', min: 0, max: 20, step: 0.5 } },
+    { name: 'loopFrames', type: 'number', default: 0, description: 'Makes the motion repeat exactly every this many frames. 0 leaves it free.', group: 'Timing', control: { type: 'slider', min: 0, max: 600, step: 30, unit: 'f' } },
+  ],
+  prompt:
+    'Put the PixiKit video background "video-plasma-field" behind the scene content: <PlasmaField {...plasmaFieldDefaults}> with the content as children. preset picks a look, color tints it; twist, wave, softness and shine shape the veils. Render with --gl=angle.',
+};

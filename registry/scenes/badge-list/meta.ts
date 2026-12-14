@@ -1,0 +1,36 @@
+import type { ItemMeta } from '../../types';
+
+export const meta: ItemMeta = {
+  name: 'video-badge-list',
+  title: 'Badge list',
+  description: 'Rows slide in one after another, then each row gets its badge.',
+  kind: 'scene',
+  category: 'lists',
+  access: 'free',
+  order: 1,
+  frames: 60,
+  poster: 44,
+  component: 'BadgeList',
+  dependencies: ['remotion', 'zod'],
+  registryDependencies: ['video-lib'],
+  files: [{ source: 'badge-list.tsx', target: 'src/pixikit/badge-list.tsx' }],
+  props: [
+    { name: 'names', type: 'string[]', default: ['Calendar', 'Composer', 'Inbox', 'Analytics'], description: 'One row per name.', group: 'Content', control: { type: 'list' } },
+    { name: 'notes', type: 'string[]', default: ['Plan the month', 'Write once', 'Every reply', 'What worked'], description: 'The small line under each name, in the same order.', group: 'Content', control: { type: 'list' } },
+    { name: 'colors', type: 'string[]', default: ['#1e88ff', '#30a46c', '#8e4ec6', '#f5a524'], description: 'Tile color of each row, in the same order.', group: 'Content', control: { type: 'colors' } },
+    { name: 'badge', type: 'string', default: 'Included', description: 'Text of the badge every row gets. Empty hides the badges.', group: 'Content', control: { type: 'text' } },
+    { name: 'duration', type: 'number', default: 60, description: 'Length of the scene in frames.', group: 'Timing', control: { type: 'slider', min: 45, max: 150, step: 5, unit: 'f' } },
+    { name: 'firstAt', type: 'number', default: 1, description: 'Frame the first row comes in on.', group: 'Timing', control: { type: 'slider', min: 0, max: 30, step: 1, unit: 'f' } },
+    { name: 'stagger', type: 'number', default: 4, description: 'Frames between one row and the next.', group: 'Timing', control: { type: 'slider', min: 0, max: 12, step: 1, unit: 'f' } },
+    { name: 'rowFrames', type: 'number', default: 4, description: 'How many frames a row takes to slide in.', group: 'Timing', control: { type: 'slider', min: 1, max: 12, step: 1, unit: 'f' } },
+    { name: 'badgesAt', type: 'number', default: 20, description: 'Frame the first badge pops on.', group: 'Timing', control: { type: 'slider', min: 0, max: 90, step: 1, unit: 'f' } },
+    { name: 'badgeStagger', type: 'number', default: 3, description: 'Frames between one badge and the next.', group: 'Timing', control: { type: 'slider', min: 0, max: 12, step: 1, unit: 'f' } },
+    { name: 'theme', type: "'paper' | 'navy' | 'ink' | 'mint' | 'white'", default: 'navy', description: 'Background, text and line colors of the scene.', group: 'Look', control: { type: 'theme' } },
+    { name: 'accent', type: 'string', default: '#1e88ff', description: 'The badges and the caption keyword.', group: 'Look', control: { type: 'color' } },
+    { name: 'caption', type: 'string', default: 'all in FoPost', description: 'Caption line under the card.', group: 'Caption', control: { type: 'text' } },
+    { name: 'keyword', type: 'string', default: 'FoPost', description: 'Word of the caption that gets the pill.', group: 'Caption', control: { type: 'text' } },
+    { name: 'showCaption', type: 'boolean', default: true, description: 'Shows the caption line.', group: 'Caption', control: { type: 'switch' } },
+  ],
+  prompt:
+    'Add the PixiKit video scene "video-badge-list" to this Remotion project, 60 frames at 30 fps. Pass the list as names with one note per name in notes, one tile color per row in colors, and the badge text every row gets in badge.',
+};

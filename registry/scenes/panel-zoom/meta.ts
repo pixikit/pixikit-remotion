@@ -1,0 +1,38 @@
+import type { ItemMeta } from '../../types';
+
+export const meta: ItemMeta = {
+  name: 'video-panel-zoom',
+  title: 'Panel zoom',
+  description: 'A screenshot panel grows from a corner into place, then pushes in slowly.',
+  kind: 'scene',
+  category: 'screens',
+  access: 'free',
+  order: 1,
+  frames: 60,
+  poster: 30,
+  component: 'PanelZoom',
+  dependencies: ['remotion', 'zod'],
+  registryDependencies: ['video-lib'],
+  files: [{ source: 'panel-zoom.tsx', target: 'src/pixikit/panel-zoom.tsx' }],
+  props: [
+    { name: 'screen', type: 'string', default: '', description: 'Screenshot shown in the panel.', group: 'Media', control: { type: 'file' } },
+    { name: 'fit', type: "'cover' | 'contain'", default: 'cover', description: 'How the screenshot sits in the panel.', group: 'Media', control: { type: 'select', options: ['cover', 'contain'], labels: ['Fill the panel', 'Show it whole'] } },
+    { name: 'scaleFrom', type: 'number', default: 0.55, description: 'Size the panel starts at.', group: 'Look', control: { type: 'slider', min: 0.1, max: 1, step: 0.01, unit: 'x' } },
+    { name: 'originX', type: 'number', default: 15, description: 'Point the panel grows from, from its left edge.', group: 'Look', control: { type: 'slider', min: 0, max: 100, step: 1, unit: '%' } },
+    { name: 'originY', type: 'number', default: 30, description: 'Point the panel grows from, from its top edge.', group: 'Look', control: { type: 'slider', min: 0, max: 100, step: 1, unit: '%' } },
+    { name: 'push', type: 'number', default: 1.04, description: 'Slow push on the screenshot after it lands. 1 keeps it still.', group: 'Look', control: { type: 'slider', min: 1, max: 1.2, step: 0.01, unit: 'x' } },
+    { name: 'panelTop', type: 'number', default: 252, description: 'Top edge of the panel on the 1920 tall stage.', group: 'Look', control: { type: 'slider', min: 90, max: 420, step: 6, unit: 'px' } },
+    { name: 'panelHeight', type: 'number', default: 612, description: 'Height of the panel.', group: 'Look', control: { type: 'slider', min: 300, max: 780, step: 6, unit: 'px' } },
+    { name: 'duration', type: 'number', default: 60, description: 'Length of the scene in frames.', group: 'Timing', control: { type: 'slider', min: 30, max: 180, step: 5, unit: 'f' } },
+    { name: 'enterAt', type: 'number', default: 2, description: 'Frame the panel starts to grow on.', group: 'Timing', control: { type: 'slider', min: 0, max: 60, step: 1, unit: 'f' } },
+    { name: 'enterFrames', type: 'number', default: 10, description: 'How many frames the panel takes to land.', group: 'Timing', control: { type: 'slider', min: 3, max: 30, step: 1, unit: 'f' } },
+    { name: 'theme', type: "'paper' | 'navy' | 'ink' | 'mint' | 'white'", default: 'paper', description: 'Background, text and line colors of the scene.', group: 'Look', control: { type: 'theme' } },
+    { name: 'accent', type: 'string', default: '#1e88ff', description: 'The caption keyword.', group: 'Look', control: { type: 'color' } },
+    { name: 'speaker', type: 'string', default: '', description: 'Speaker clip or photo in the bottom panel. Leave it empty to hide the panel.', group: 'Media', control: { type: 'file' } },
+    { name: 'caption', type: 'string', default: 'open the calendar', description: 'Caption line on the seam.', group: 'Caption', control: { type: 'text' } },
+    { name: 'keyword', type: 'string', default: 'calendar', description: 'Word of the caption that gets the pill.', group: 'Caption', control: { type: 'text' } },
+    { name: 'showCaption', type: 'boolean', default: true, description: 'Shows the caption line.', group: 'Caption', control: { type: 'switch' } },
+  ],
+  prompt:
+    'Add the PixiKit video scene "video-panel-zoom" to this Remotion project, 60 frames at 30 fps. Pass the screenshot as screen and the speaker clip as speaker. originX and originY set the point the panel grows from.',
+};

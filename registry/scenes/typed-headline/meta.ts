@@ -1,0 +1,37 @@
+import type { ItemMeta } from '../../types';
+
+export const meta: ItemMeta = {
+  name: 'video-typed-headline',
+  title: 'Typed headline',
+  description: 'A headline that types itself into a colour bar that grows with it.',
+  kind: 'scene',
+  category: 'hooks',
+  access: 'free',
+  order: 1,
+  frames: 60,
+  poster: 44,
+  component: 'TypedHeadline',
+  dependencies: ['remotion', 'zod'],
+  registryDependencies: ['video-lib'],
+  files: [{ source: 'typed-headline.tsx', target: 'src/pixikit/typed-headline.tsx' }],
+  props: [
+    { name: 'title', type: 'string', default: 'Plan your week', description: 'The line above the bar.', group: 'Content', control: { type: 'text' } },
+    { name: 'typed', type: 'string', default: 'In one place', description: 'The line that types itself inside the bar.', group: 'Content', control: { type: 'text' } },
+    { name: 'cursor', type: 'boolean', default: true, description: 'Shows the typing cursor.', group: 'Content', control: { type: 'switch' } },
+    { name: 'duration', type: 'number', default: 60, description: 'Length of the scene in frames.', group: 'Timing', control: { type: 'slider', min: 45, max: 150, step: 5, unit: 'f' } },
+    { name: 'barStart', type: 'number', default: 3, description: 'Frame the bar starts to grow on.', group: 'Timing', control: { type: 'slider', min: 0, max: 30, step: 1, unit: 'f' } },
+    { name: 'barFrames', type: 'number', default: 6, description: 'How many frames the bar takes to grow.', group: 'Timing', control: { type: 'slider', min: 2, max: 20, step: 1, unit: 'f' } },
+    { name: 'typeStart', type: 'number', default: 10, description: 'Frame the typing starts on.', group: 'Timing', control: { type: 'slider', min: 0, max: 40, step: 1, unit: 'f' } },
+    { name: 'framesPerChar', type: 'number', default: 1.5, description: 'Frames each letter takes.', group: 'Timing', control: { type: 'slider', min: 0.5, max: 4, step: 0.25, unit: 'f' } },
+    { name: 'theme', type: "'paper' | 'navy' | 'ink' | 'mint' | 'white'", default: 'paper', description: 'Background, text and line colors of the scene.', group: 'Look', control: { type: 'theme' } },
+    { name: 'accent', type: 'string', default: '#1e88ff', description: 'The bar and the caption keyword.', group: 'Look', control: { type: 'color' } },
+    { name: 'typedColor', type: 'string', default: '#ffffff', description: 'Color of the typed line and the cursor.', group: 'Look', control: { type: 'color' } },
+    { name: 'screen', type: 'string', default: '', description: 'Screenshot shown in the panel under the headline.', group: 'Media', control: { type: 'file' } },
+    { name: 'speaker', type: 'string', default: '', description: 'Speaker clip or photo in the bottom panel. Leave it empty to hide the panel.', group: 'Media', control: { type: 'file' } },
+    { name: 'caption', type: 'string', default: 'every post, planned', description: 'Caption line on the seam.', group: 'Caption', control: { type: 'text' } },
+    { name: 'keyword', type: 'string', default: 'planned', description: 'Word of the caption that gets the pill.', group: 'Caption', control: { type: 'text' } },
+    { name: 'showCaption', type: 'boolean', default: true, description: 'Shows the caption line.', group: 'Caption', control: { type: 'switch' } },
+  ],
+  prompt:
+    'Add the PixiKit video scene "video-typed-headline" to this Remotion project as the opening hook, 60 frames at 30 fps. Put the short setup line in title and the line that types itself in typed, pass the screenshot as screen and the speaker clip as speaker.',
+};

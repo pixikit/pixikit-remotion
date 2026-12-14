@@ -1,0 +1,36 @@
+import type { ItemMeta } from '../../types';
+
+export const meta: ItemMeta = {
+  name: 'video-wave-lines',
+  title: 'Wave lines',
+  description: 'A field of fine lines that sway on slow noise waves and gather into bright folds.',
+  kind: 'effect',
+  category: 'backgrounds',
+  access: 'free',
+  order: 10,
+  frames: 120,
+  poster: 80,
+  component: 'WaveLines',
+  dependencies: ['remotion', 'zod'],
+  registryDependencies: ['video-lib'],
+  files: [{ source: 'wave-lines.tsx', target: 'src/pixikit/wave-lines.tsx' }],
+  props: [
+    { name: 'lineColor', type: 'string', default: '#ffffff', description: 'Colour of the lines.', group: 'Look', control: { type: 'color' } },
+    { name: 'backgroundColor', type: 'string', default: '#0a0a12', description: 'Colour behind the lines.', group: 'Look', control: { type: 'color' } },
+    { name: 'lineStyle', type: "'solid' | 'dashed'", default: 'solid', description: 'Solid lines, or dashes that run along them.', group: 'Look', control: { type: 'select', options: ['solid', 'dashed'], labels: ['Solid', 'Dashed'] } },
+    { name: 'spacing', type: 'number', default: 10, description: 'Distance between lines.', group: 'Look', control: { type: 'slider', min: 4, max: 40, step: 1 } },
+    { name: 'lineWidth', type: 'number', default: 1, description: 'Thickness of a line.', group: 'Look', control: { type: 'slider', min: 0.5, max: 4, step: 0.1 } },
+    { name: 'rotation', type: 'number', default: 0, description: 'Turns the whole field.', group: 'Look', control: { type: 'slider', min: -90, max: 90, step: 1, unit: 'deg' } },
+    { name: 'amplitude', type: 'number', default: 32, description: 'How far the lines sway.', group: 'Look', control: { type: 'slider', min: 0, max: 80, step: 1 } },
+    { name: 'scale', type: 'number', default: 1, description: 'Size of the waves.', group: 'Look', control: { type: 'slider', min: 0.3, max: 3, step: 0.05 } },
+    { name: 'twist', type: 'number', default: 1, description: 'How much the waves twist the lines, gathering them into bright folds.', group: 'Look', control: { type: 'slider', min: 0, max: 2, step: 0.05 } },
+    { name: 'speed', type: 'number', default: 1, description: 'Speed of the waves.', group: 'Timing', control: { type: 'slider', min: 0, max: 4, step: 0.05, unit: 'x' } },
+    { name: 'variation', type: 'number', default: 0, description: 'Seed for the wave pattern.', group: 'Look', control: { type: 'slider', min: 0, max: 20, step: 1 } },
+    { name: 'intro', type: 'boolean', default: true, description: 'The lines spread out from the centre over the first second and a half.', group: 'Timing', control: { type: 'switch' } },
+    { name: 'fade', type: 'number', default: 0, description: 'Fades the lines out toward the edges of the frame.', group: 'Look', control: { type: 'slider', min: 0, max: 1, step: 0.05 } },
+    { name: 'opacity', type: 'number', default: 1, description: 'Opacity of the lines.', group: 'Look', control: { type: 'slider', min: 0, max: 1, step: 0.01 } },
+    { name: 'lightMode', type: 'boolean', default: false, description: 'Draws pale lines as ink, for light backgrounds.', group: 'Look', control: { type: 'switch' } },
+  ],
+  prompt:
+    'Put the PixiKit video background "video-wave-lines" behind the scene content: <WaveLines {...waveLinesDefaults}> with the content as children. spacing and lineWidth set the lines, amplitude, scale and twist the waves, rotation the direction.',
+};

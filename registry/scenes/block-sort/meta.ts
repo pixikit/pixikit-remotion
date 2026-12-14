@@ -1,0 +1,38 @@
+import type { ItemMeta } from '../../types';
+
+export const meta: ItemMeta = {
+  name: 'video-block-sort',
+  title: 'Block sort',
+  description: 'Blocks leave one pile and fly into labelled rows, then a badge confirms the result.',
+  kind: 'scene',
+  category: 'explainers',
+  access: 'free',
+  order: 2,
+  frames: 110,
+  poster: 70,
+  component: 'BlockSort',
+  dependencies: ['remotion', 'zod'],
+  registryDependencies: ['video-lib'],
+  files: [{ source: 'block-sort.tsx', target: 'src/pixikit/block-sort.tsx' }],
+  props: [
+    { name: 'labels', type: 'string[]', default: ['Monday', 'Wednesday', 'Friday'], description: 'One row per label.', group: 'Content', control: { type: 'list' } },
+    { name: 'counts', type: 'string[]', default: ['4', '7', '7'], description: 'How many blocks each row takes, in the same order.', group: 'Content', control: { type: 'list' } },
+    { name: 'badge', type: 'string', default: 'Week planned', description: 'Badge that pops when the last block lands. Empty hides it.', group: 'Content', control: { type: 'text' } },
+    { name: 'cols', type: 'number', default: 6, description: 'Blocks per line in the pile.', group: 'Look', control: { type: 'slider', min: 3, max: 8, step: 1 } },
+    { name: 'duration', type: 'number', default: 110, description: 'Length of the scene in frames.', group: 'Timing', control: { type: 'slider', min: 60, max: 180, step: 5, unit: 'f' } },
+    { name: 'rowsAt', type: 'number', default: 6, description: 'Frame the rows fade in on.', group: 'Timing', control: { type: 'slider', min: 0, max: 30, step: 1, unit: 'f' } },
+    { name: 'sortAt', type: 'number', default: 16, description: 'Frame the first block leaves the pile.', group: 'Timing', control: { type: 'slider', min: 4, max: 60, step: 1, unit: 'f' } },
+    { name: 'flyFrames', type: 'number', default: 7, description: 'How many frames one block flies.', group: 'Timing', control: { type: 'slider', min: 3, max: 20, step: 1, unit: 'f' } },
+    { name: 'stagger', type: 'number', default: 2, description: 'Frames between one block and the next.', group: 'Timing', control: { type: 'slider', min: 0, max: 6, step: 0.5, unit: 'f' } },
+    { name: 'arc', type: 'number', default: 120, description: 'How high the blocks curve on the way.', group: 'Look', control: { type: 'slider', min: -240, max: 240, step: 10, unit: 'px' } },
+    { name: 'seed', type: 'string', default: 'sort', description: 'Changes the order the blocks leave in.', group: 'Look', control: { type: 'text' } },
+    { name: 'theme', type: "'paper' | 'navy' | 'ink' | 'mint' | 'white'", default: 'navy', description: 'Background, text and line colors of the scene.', group: 'Look', control: { type: 'theme' } },
+    { name: 'accent', type: 'string', default: '#1e88ff', description: 'The blocks and the caption keyword.', group: 'Look', control: { type: 'color' } },
+    { name: 'badgeColor', type: 'string', default: '#2ecc71', description: 'Color of the badge.', group: 'Look', control: { type: 'color' } },
+    { name: 'caption', type: 'string', default: 'spread over three days', description: 'Caption line under the badge.', group: 'Caption', control: { type: 'text' } },
+    { name: 'keyword', type: 'string', default: 'three days', description: 'Words of the caption that get the pill.', group: 'Caption', control: { type: 'text' } },
+    { name: 'showCaption', type: 'boolean', default: true, description: 'Shows the caption line.', group: 'Caption', control: { type: 'switch' } },
+  ],
+  prompt:
+    'Add the PixiKit video scene "video-block-sort" to this Remotion project, 110 frames at 30 fps. Name the rows in labels and give each row its number of blocks in counts, in the same order. The pile holds the total. Put the closing word in badge.',
+};

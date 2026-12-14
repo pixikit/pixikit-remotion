@@ -1,0 +1,38 @@
+import type { ItemMeta } from '../../types';
+
+export const meta: ItemMeta = {
+  name: 'video-scramble-decode',
+  title: 'Scramble decode',
+  description: 'A headline that starts as scrambled characters and decodes into the real words, letter by letter or all at once.',
+  kind: 'effect',
+  category: 'text',
+  access: 'free',
+  order: 5,
+  frames: 88,
+  poster: 30,
+  component: 'ScrambleDecode',
+  dependencies: ['remotion', 'zod'],
+  registryDependencies: ['video-lib'],
+  files: [{ source: 'scramble-decode.tsx', target: 'src/pixikit/scramble-decode.tsx' }],
+  props: [
+    { name: 'text', type: 'string', default: 'Every network.\nOne queue.', description: 'The headline. A line break starts a new line.', group: 'Content', control: { type: 'text' } },
+    { name: 'effect', type: "'scramble' | 'flip' | 'fade'", default: 'scramble', description: 'Scramble swaps the characters, flip rolls each one in, fade keeps the scrambled ones dim.', group: 'Look', control: { type: 'select', options: ['scramble', 'flip', 'fade'], labels: ['Scramble', 'Flip', 'Fade'] } },
+    { name: 'sequential', type: 'boolean', default: true, description: 'Reveals one letter per step. Off scrambles everything, then reveals it all together.', group: 'Timing', control: { type: 'switch' } },
+    { name: 'revealDirection', type: "'start' | 'end' | 'center' | 'random'", default: 'start', description: 'Order the letters are revealed in.', group: 'Timing', control: { type: 'select', options: ['start', 'end', 'center', 'random'], labels: ['Start', 'End', 'Center', 'Random'] } },
+    { name: 'delay', type: 'number', default: 8, description: 'Frame the decode starts on. The text stays scrambled until then.', group: 'Timing', control: { type: 'slider', min: 0, max: 120, step: 1, unit: 'f' } },
+    { name: 'speed', type: 'number', default: 2, description: 'Frames per step. Each step swaps the scrambled characters.', group: 'Timing', control: { type: 'slider', min: 1, max: 12, step: 1, unit: 'f' } },
+    { name: 'maxIterations', type: 'number', default: 10, description: 'How many steps the text scrambles before it is revealed, when sequential is off.', group: 'Timing', control: { type: 'slider', min: 1, max: 60, step: 1 } },
+    { name: 'loop', type: 'boolean', default: false, description: 'Scrambles and decodes again after a rest.', group: 'Timing', control: { type: 'switch' } },
+    { name: 'loopDelay', type: 'number', default: 60, description: 'Rest between two decodes in a loop.', group: 'Timing', control: { type: 'slider', min: 0, max: 150, step: 1, unit: 'f' } },
+    { name: 'useOriginalCharsOnly', type: 'boolean', default: false, description: 'Scrambles with the letters of the text itself.', group: 'Look', control: { type: 'switch' } },
+    { name: 'characters', type: 'string', default: 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!@#$%^&*()_+', description: 'Characters the scramble draws from.', group: 'Look', control: { type: 'text' } },
+    { name: 'y', type: 'number', default: 44, description: 'Where the centre of the text sits, as a percent of the frame height.', group: 'Look', control: { type: 'slider', min: 5, max: 95, step: 1, unit: '%' } },
+    { name: 'fontSize', type: 'number', default: 104, description: 'Text size for a 1080 wide frame.', group: 'Look', control: { type: 'slider', min: 40, max: 260, step: 2, unit: 'px' } },
+    { name: 'fontWeight', type: 'number', default: 800, description: 'Weight of the type.', group: 'Look', control: { type: 'slider', min: 400, max: 800, step: 100 } },
+    { name: 'color', type: 'string', default: '#ffffff', description: 'Color of the text.', group: 'Look', control: { type: 'color' } },
+    { name: 'scrambleColor', type: 'string', default: '#4da3ff', description: 'Color of a character while it is scrambled. Empty keeps the text color.', group: 'Look', control: { type: 'color' } },
+    { name: 'seed', type: 'number', default: 1, description: 'Seed of the random choices. The same seed always renders the same frames.', group: 'Look', control: { type: 'slider', min: 0, max: 999, step: 1 } },
+  ],
+  prompt:
+    'Add the PixiKit video text effect "video-scramble-decode" for a reveal. Keep sequential on for a headline so it reads left to right, and turn it off with maxIterations near 10 for a short word that should snap into place.',
+};
