@@ -10,7 +10,7 @@ const Demo: React.FC<RollingNumberProps> = (props) => {
   return (
     <AbsoluteFill style={{ background: '#0c0c0e' }}>
       <RollingNumber {...props} />
-      <div style={{ position: 'absolute', left: 0, right: 0, top: '57%', textAlign: 'center', color: '#9a9aa3', fontFamily: FONT, fontSize: 42 * u, fontWeight: 500 }}>posts scheduled with FoPost (sample)</div>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: '58.5%', textAlign: 'center', color: '#9a9aa3', fontFamily: FONT, fontSize: 42 * u, fontWeight: 500 }}>posts scheduled with FoPost (sample)</div>
     </AbsoluteFill>
   );
 };

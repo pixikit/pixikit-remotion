@@ -37,6 +37,8 @@ export const meta: ItemMeta = {
     { name: 'pillColor', type: 'string', default: '#3a3a3a', description: 'Fill of the caption pill.', group: 'Caption', control: { type: 'color' } },
     { name: 'pillOpacity', type: 'number', default: 0.78, description: 'How solid the pill is.', group: 'Caption', control: { type: 'slider', min: 0, max: 1, step: 0.01 } },
     { name: 'seamColor', type: 'string', default: '#000000', description: 'Color behind the two halves.', group: 'Look', control: { type: 'color' } },
+    { name: 'openFromFull', type: 'boolean', default: false, description: 'Starts on the speaker full frame, then the top shot slides in and the split opens.', group: 'Timing', control: { type: 'switch' } },
+    { name: 'gap', type: 'number', default: 0, description: 'Band of the seam colour between the two shots, in pixels for a 1080 wide frame.', group: 'Look', control: { type: 'slider', min: 0, max: 120, step: 1, unit: 'px' } },
   ],
   prompt:
     'Add the PixiKit video scene "video-split-stage" to this Remotion project, 72 frames at 30 fps. Pass the screen recording or b-roll as broll and the speaker clip as speaker. Put the caption in phrases, one short phrase per entry, and the word to highlight in keyword. Set duration to the number of phrases times framesPerPhrase.',

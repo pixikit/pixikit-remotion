@@ -28,6 +28,8 @@ export const splitStageSchema = z.object({
   pillColor: z.string(),
   pillOpacity: z.number().min(0).max(1),
   seamColor: z.string(),
+  openFromFull: z.boolean(),
+  gap: z.number().min(0).max(120),
 });
 
 export type SplitStageProps = z.infer<typeof splitStageSchema>;
@@ -55,20 +57,24 @@ export const splitStageDefaults: SplitStageProps = {
   pillColor: '#3a3a3a',
   pillOpacity: 0.78,
   seamColor: '#000000',
+  openFromFull: false,
+  gap: 0,
 };
 
 export const SplitStage: React.FC<SplitStageProps> = (p) => {
   const frame = useFrame30();
   const u = useUnit();
   const intro = p.intro ? progress(frame, 0, p.introFrames, 'easeInOutCubic') : 1;
+  const open = p.openFromFull ? progress(frame, 0, p.introFrames, 'easeInOutCubic') : 1;
+  const half = (p.gap * u) / 2;
   return (
     <AbsoluteFill style={{ background: p.seamColor }}>
-      <div style={{ position: 'absolute', left: 0, top: 0, width: '100%', height: `${p.seam}%`, overflow: 'hidden', background: '#ffffff' }}>
+      <div style={{ position: 'absolute', left: 0, top: 0, width: '100%', height: `calc(${p.seam}% - ${half}px)`, overflow: 'hidden', background: '#ffffff', transform: open < 1 ? `translateY(${(open - 1) * 100}%)` : undefined }}>
         <div style={{ width: '100%', height: '100%', transform: `scale(${mix(p.introScale, 1, intro)})`, transformOrigin: `${p.brollX}% 50%`, filter: intro < 1 ? `blur(${(1 - intro) * p.introBlur * u}px)` : 'none' }}>
           <Media src={p.broll} position={`${p.brollX}% 50%`} />
         </div>
       </div>
-      <div style={{ position: 'absolute', left: 0, top: `${p.seam}%`, width: '100%', bottom: 0, overflow: 'hidden' }}>
+      <div style={{ position: 'absolute', left: 0, top: `calc(${p.seam * open}% + ${half * open}px)`, width: '100%', bottom: 0, overflow: 'hidden' }}>
         <Media src={p.speaker} position={`${p.speakerX}% ${p.speakerY}%`} />
       </div>
       <SeamPill

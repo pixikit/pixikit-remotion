@@ -34,6 +34,7 @@ export const typedLineSchema = z.object({
   prefixColor: z.string(),
   cursorColor: z.string(),
   seed: z.number().min(0).max(9999),
+  respectPunctuation: z.boolean(),
 });
 
 export type TypedLineProps = z.infer<typeof typedLineSchema>;
@@ -67,6 +68,7 @@ export const typedLineDefaults: TypedLineProps = {
   prefixColor: '#4da3ff',
   cursorColor: '#4da3ff',
   seed: 1,
+  respectPunctuation: false,
 };
 
 const KEYS = 'abcdefghijklmnopqrstuvwxyz';
@@ -109,6 +111,7 @@ const timeline = (p: TypedLineProps) => {
       put(char);
       draw(true);
       at += pace();
+      if (p.respectPunctuation && /[.!?,;:]/.test(char)) at += p.typingFrames * (/[.!?]/.test(char) ? 6 : 3);
     }
     draw(false);
     if (!p.loop && index === p.sentences.length - 1) return;

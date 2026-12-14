@@ -4,18 +4,25 @@ import { Composition, Folder } from 'remotion';
 import type { VideoDemo } from '../registry/types';
 import { demo as typedHeadline } from '../registry/scenes/typed-headline/demo';
 import { demo as chapterDial } from '../registry/scenes/chapter-dial/demo';
+import { demo as quotePull } from '../registry/scenes/quote-pull/demo';
 import { demo as priceStrike } from '../registry/scenes/price-strike/demo';
 import { demo as milestoneCounter } from '../registry/scenes/milestone-counter/demo';
+import { demo as barLadder } from '../registry/scenes/bar-ladder/demo';
+import { demo as shareRing } from '../registry/scenes/share-ring/demo';
 import { demo as badgeList } from '../registry/scenes/badge-list/demo';
 import { demo as tickList } from '../registry/scenes/tick-list/demo';
+import { demo as stepRail } from '../registry/scenes/step-rail/demo';
 import { demo as fitCheck } from '../registry/scenes/fit-check/demo';
 import { demo as blockSort } from '../registry/scenes/block-sort/demo';
+import { demo as chatThread } from '../registry/scenes/chat-thread/demo';
 import { demo as panelZoom } from '../registry/scenes/panel-zoom/demo';
 import { demo as laptopOpen } from '../registry/scenes/laptop-open/demo';
+import { demo as terminalRun } from '../registry/scenes/terminal-run/demo';
 import { demo as splitStage } from '../registry/scenes/split-stage/demo';
 import { demo as facePushIn } from '../registry/scenes/face-push-in/demo';
 import { demo as seamPill } from '../registry/effects/seam-pill/demo';
 import { demo as karaokeLine } from '../registry/effects/karaoke-line/demo';
+import { demo as wordSlam } from '../registry/effects/word-slam/demo';
 import { demo as letterCascade } from '../registry/effects/letter-cascade/demo';
 import { demo as sheenText } from '../registry/effects/sheen-text/demo';
 import { demo as gradientText } from '../registry/effects/gradient-text/demo';
@@ -25,9 +32,11 @@ import { demo as focusInText } from '../registry/effects/focus-in-text/demo';
 import { demo as outlineDraw } from '../registry/effects/outline-draw/demo';
 import { demo as origamiText } from '../registry/effects/origami-text/demo';
 import { demo as signalGlitch } from '../registry/effects/signal-glitch/demo';
+import { demo as maskLines } from '../registry/effects/mask-lines/demo';
 import { demo as rollingNumber } from '../registry/effects/rolling-number/demo';
 import { demo as countdown } from '../registry/effects/countdown/demo';
 import { demo as trendLine } from '../registry/effects/trend-line/demo';
+import { demo as fillBar } from '../registry/effects/fill-bar/demo';
 import { demo as aurora } from '../registry/effects/aurora/demo';
 import { demo as colorSwells } from '../registry/effects/color-swells/demo';
 import { demo as grainGradient } from '../registry/effects/grain-gradient/demo';
@@ -40,14 +49,21 @@ import { demo as topoLines } from '../registry/effects/topo-lines/demo';
 import { demo as dotWave } from '../registry/effects/dot-wave/demo';
 import { demo as sunShafts } from '../registry/effects/sun-shafts/demo';
 import { demo as paintSwirl } from '../registry/effects/paint-swirl/demo';
+import { demo as gridPaper } from '../registry/effects/grid-paper/demo';
 import { demo as riseIn } from '../registry/effects/rise-in/demo';
 import { demo as blurIn } from '../registry/effects/blur-in/demo';
 import { demo as noiseOverlay } from '../registry/effects/noise-overlay/demo';
 import { demo as scanline } from '../registry/effects/scanline/demo';
 import { demo as borderBeam } from '../registry/effects/border-beam/demo';
 import { demo as scanBeam } from '../registry/effects/scan-beam/demo';
+import { demo as nameStrap } from '../registry/effects/name-strap/demo';
+import { demo as safeGuides } from '../registry/effects/safe-guides/demo';
+import { demo as glossPass } from '../registry/effects/gloss-pass/demo';
+import { demo as jolt } from '../registry/effects/jolt/demo';
 import { demo as zoomBlur } from '../registry/transitions/zoom-blur/demo';
 import { demo as riseCut } from '../registry/transitions/rise-cut/demo';
+import { demo as snapPan } from '../registry/transitions/snap-pan/demo';
+import { demo as softWipe } from '../registry/transitions/soft-wipe/demo';
 import { demo as toolExplainer } from '../registry/templates/tool-explainer/demo';
 
 const Item = Composition as unknown as React.FC<Record<string, unknown>>;
@@ -77,22 +93,28 @@ export const RemotionRoot: React.FC = () => (
       <Folder name="hooks">
         {item('TypedHeadline', typedHeadline)}
         {item('ChapterDial', chapterDial)}
+        {item('QuotePull', quotePull)}
       </Folder>
       <Folder name="numbers">
         {item('PriceStrike', priceStrike)}
         {item('MilestoneCounter', milestoneCounter)}
+        {item('BarLadder', barLadder)}
+        {item('ShareRing', shareRing)}
       </Folder>
       <Folder name="lists">
         {item('BadgeList', badgeList)}
         {item('TickList', tickList)}
+        {item('StepRail', stepRail)}
       </Folder>
       <Folder name="explainers">
         {item('FitCheck', fitCheck)}
         {item('BlockSort', blockSort)}
+        {item('ChatThread', chatThread)}
       </Folder>
       <Folder name="screens">
         {item('PanelZoom', panelZoom)}
         {item('LaptopOpen', laptopOpen)}
+        {item('TerminalRun', terminalRun)}
       </Folder>
       <Folder name="talking-head">
         {item('SplitStage', splitStage)}
@@ -103,6 +125,7 @@ export const RemotionRoot: React.FC = () => (
       <Folder name="captions">
         {item('SeamPill', seamPill)}
         {item('KaraokeLine', karaokeLine)}
+        {item('WordSlam', wordSlam)}
       </Folder>
       <Folder name="text">
         {item('LetterCascade', letterCascade)}
@@ -114,11 +137,13 @@ export const RemotionRoot: React.FC = () => (
         {item('OutlineDraw', outlineDraw)}
         {item('OrigamiText', origamiText)}
         {item('SignalGlitch', signalGlitch)}
+        {item('MaskLines', maskLines)}
       </Folder>
       <Folder name="numbers">
         {item('RollingNumber', rollingNumber)}
         {item('Countdown', countdown)}
         {item('TrendLine', trendLine)}
+        {item('FillBar', fillBar)}
       </Folder>
       <Folder name="backgrounds">
         {item('Aurora', aurora)}
@@ -133,6 +158,7 @@ export const RemotionRoot: React.FC = () => (
         {item('DotWave', dotWave)}
         {item('SunShafts', sunShafts)}
         {item('PaintSwirl', paintSwirl)}
+        {item('GridPaper', gridPaper)}
       </Folder>
       <Folder name="entrances">
         {item('RiseIn', riseIn)}
@@ -143,11 +169,19 @@ export const RemotionRoot: React.FC = () => (
         {item('Scanline', scanline)}
         {item('BorderBeam', borderBeam)}
         {item('ScanBeam', scanBeam)}
+        {item('NameStrap', nameStrap)}
+        {item('SafeGuides', safeGuides)}
+        {item('GlossPass', glossPass)}
+      </Folder>
+      <Folder name="motion">
+        {item('Jolt', jolt)}
       </Folder>
     </Folder>
     <Folder name="transitions">
       {item('ZoomBlur', zoomBlur)}
       {item('RiseCut', riseCut)}
+      {item('SnapPan', snapPan)}
+      {item('SoftWipe', softWipe)}
     </Folder>
     <Folder name="templates">
       {item('ToolExplainer', toolExplainer)}

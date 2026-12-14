@@ -24,6 +24,7 @@ export const meta: ItemMeta = {
     { name: 'easing', type: 'EasingName', default: 'easeOutQuart', description: 'The pace of a roll.', group: 'Timing', control: { type: 'select', options: ['linear', 'easeInCubic', 'easeOutCubic', 'easeInOutCubic', 'easeOutQuart', 'easeOutExpo', 'easeInOutSine', 'easeOutBack', 'easeOutBackSoft'] } },
     { name: 'fontSize', type: 'number', default: 96, description: 'Size of the digits. It shrinks to fit a narrow frame.', group: 'Look', control: { type: 'slider', min: 16, max: 240, step: 2, unit: 'px' } },
     { name: 'color', type: 'string', default: '#ffffff', description: 'Colour of the digits.', group: 'Look', control: { type: 'color' } },
+    { name: 'settle', type: 'number', default: 0, description: 'How far the digits run past the number and spring back when the roll ends.', group: 'Timing', control: { type: 'slider', min: 0, max: 1, step: 0.05 } },
   ],
   prompt:
     'Use the PixiKit video effect "video-rolling-number" for a number that rolls like an odometer: <RollingNumber {...rollingNumberDefaults} from={11906} value={12480} />. startFrame and rollFrames time the roll, locale picks the digits and separators.',

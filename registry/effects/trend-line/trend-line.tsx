@@ -1,7 +1,8 @@
 import React, { useId } from 'react';
 import { AbsoluteFill, Easing, useVideoConfig } from 'remotion';
 import { z } from 'zod';
-import { clamp01, useFrame30, useUnit } from '../../lib/motion';
+import { FONT } from '../../lib/fonts';
+import { clamp01, mix, useFrame30, useUnit } from '../../lib/motion';
 
 export const trendLineSchema = z.object({
   data: z.array(z.object({ label: z.string(), value: z.number() })),
@@ -20,6 +21,10 @@ export const trendLineSchema = z.object({
   curved: z.boolean(),
   gradientFade: z.boolean(),
   graphLineThickness: z.number().min(1).max(6),
+  endLabel: z.string(),
+  xLabels: z.boolean(),
+  showHead: z.boolean(),
+  includeZero: z.boolean(),
 });
 
 export type TrendLineProps = z.infer<typeof trendLineSchema>;
@@ -49,6 +54,10 @@ export const trendLineDefaults: TrendLineProps = {
   curved: true,
   gradientFade: false,
   graphLineThickness: 3,
+  endLabel: '',
+  xLabels: false,
+  showHead: false,
+  includeZero: false,
 };
 
 const PAD = 28;
@@ -67,7 +76,7 @@ export const TrendLine: React.FC<TrendLineProps> = (p) => {
   const innerW = Math.max(1, w - PAD * 2);
   const innerH = Math.max(1, h - PAD * 2);
   const vals = p.data.map((d) => d.value);
-  const lo = vals.length ? Math.min(...vals) : 0;
+  const lo = vals.length ? (p.includeZero ? Math.min(0, ...vals) : Math.min(...vals)) : 0;
   const hi = Math.max(...vals, lo + 1);
   const span = hi - lo || 1;
   const pts = p.data.map((d, i) => ({
@@ -86,6 +95,35 @@ export const TrendLine: React.FC<TrendLineProps> = (p) => {
   const area = pts.length ? `${path} L${pts[pts.length - 1].x},${PAD + innerH} L${pts[0].x},${PAD + innerH} Z` : '';
   const dash = p.gridStyle === 'dashed' ? '6 6' : p.gridStyle === 'dotted' ? '1 5' : undefined;
   const drawn = inOut(clamp01(frame / p.drawFrames));
+  const trail: { x: number; y: number }[] = [];
+  pts.forEach((pt, i) => {
+    if (i === 0) return void trail.push(pt);
+    const q = pts[i - 1];
+    for (let s = 1; s <= 16; s++) {
+      const t = s / 16;
+      const mx = (q.x + pt.x) / 2;
+      const a = (1 - t) ** 3;
+      const b = 3 * (1 - t) ** 2 * t;
+      const c = 3 * (1 - t) * t * t;
+      const d = t ** 3;
+      trail.push(p.curved ? { x: a * q.x + b * mx + c * mx + d * pt.x, y: a * q.y + b * q.y + c * pt.y + d * pt.y } : { x: mix(q.x, pt.x, t), y: mix(q.y, pt.y, t) });
+    }
+  });
+  const steps = trail.map((pt, i) => (i ? Math.hypot(pt.x - trail[i - 1].x, pt.y - trail[i - 1].y) : 0));
+  const want = steps.reduce((sum, v) => sum + v, 0) * drawn;
+  let tip = trail[0];
+  let run = 0;
+  for (let i = 1; i < trail.length; i++) {
+    if (run + steps[i] >= want) {
+      const f = steps[i] ? (want - run) / steps[i] : 0;
+      tip = { x: mix(trail[i - 1].x, trail[i].x, f), y: mix(trail[i - 1].y, trail[i].y, f) };
+      break;
+    }
+    run += steps[i];
+    tip = trail[i];
+  }
+  const last = pts[pts.length - 1];
+  const tag = clamp01((frame - p.drawFrames) / 8);
   const across = p.showGrid && p.gridLines !== 'vertical';
   const down = p.showGrid && p.gridLines !== 'horizontal';
 
@@ -108,6 +146,24 @@ export const TrendLine: React.FC<TrendLineProps> = (p) => {
         {p.gradientFade && area ? <path d={area} fill={`url(#${gid})`} opacity={drawn} /> : null}
         {path ? <path d={path} pathLength={1} fill="none" stroke={p.lineColor} strokeWidth={p.graphLineThickness} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={1} strokeDashoffset={1 - drawn} /> : null}
         {p.showDots ? pts.map((pt, i) => <circle key={i} cx={pt.x} cy={pt.y} r={p.dotSize / 2} fill={p.dotColor} opacity={clamp01((frame - (n > 1 ? i / (n - 1) : 0) * p.drawFrames * 0.9) / 9)} />) : null}
+        {p.showHead && tip && drawn > 0 && drawn < 1 ? (
+          <>
+            <circle cx={tip.x} cy={tip.y} r={p.graphLineThickness * 3.2} fill={p.lineColor} opacity={0.28} />
+            <circle cx={tip.x} cy={tip.y} r={p.graphLineThickness * 1.5} fill="#ffffff" stroke={p.lineColor} strokeWidth={p.graphLineThickness * 0.6} />
+          </>
+        ) : null}
+        {p.xLabels
+          ? pts.map((pt, i) => (
+              <text key={i} x={pt.x} y={PAD + innerH + 20} textAnchor="middle" fill="#8a94a6" style={{ font: `500 12px ${FONT}` }} opacity={clamp01((frame - (n > 1 ? i / (n - 1) : 0) * p.drawFrames * 0.9) / 9)}>
+                {p.data[i].label}
+              </text>
+            ))
+          : null}
+        {p.endLabel && last ? (
+          <text x={last.x} y={last.y - 14} textAnchor="end" fill={p.lineColor} style={{ font: `700 15px ${FONT}` }} opacity={tag} transform={`translate(0 ${(1 - tag) * 6})`}>
+            {p.endLabel}
+          </text>
+        ) : null}
       </svg>
     </AbsoluteFill>
   );

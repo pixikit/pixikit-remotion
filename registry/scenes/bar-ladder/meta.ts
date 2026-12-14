@@ -1,0 +1,38 @@
+import type { ItemMeta } from '../../types';
+
+export const meta: ItemMeta = {
+  name: 'video-bar-ladder',
+  title: 'Bar ladder',
+  description: 'Labelled bars grow from the left while their values count up, and one bar is picked out.',
+  kind: 'scene',
+  category: 'numbers',
+  access: 'free',
+  order: 6,
+  frames: 105,
+  poster: 70,
+  component: 'BarLadder',
+  dependencies: ['remotion', 'zod'],
+  registryDependencies: ['video-lib'],
+  files: [{ source: 'bar-ladder.tsx', target: 'src/pixikit/bar-ladder.tsx' }],
+  props: [
+    { name: 'title', type: 'string', default: 'Reach by platform', description: 'Heading over the bars.', group: 'Content', control: { type: 'text' } },
+    { name: 'subtitle', type: 'string', default: 'Last 30 days', description: 'Small line under the heading. Empty shows none.', group: 'Content', control: { type: 'text' } },
+    { name: 'labels', type: 'string[]', default: ['Instagram', 'TikTok', 'LinkedIn', 'X'], description: 'Name of each bar.', group: 'Content', control: { type: 'list' } },
+    { name: 'values', type: 'string[]', default: ['4820', '3910', '2140', '1260'], description: 'Value of each bar, in the same order.', group: 'Content', control: { type: 'list' } },
+    { name: 'highlightLabel', type: 'string', default: 'Instagram', description: 'The bar that takes the highlight color.', group: 'Content', control: { type: 'text' } },
+    { name: 'maxValue', type: 'number', default: 0, description: 'Value a full-width bar stands for. 0 uses the largest value.', group: 'Content', control: { type: 'slider', min: 0, max: 10000, step: 10 } },
+    { name: 'maxBars', type: 'number', default: 6, description: 'Most bars shown.', group: 'Content', control: { type: 'slider', min: 2, max: 8, step: 1 } },
+    { name: 'valuePrefix', type: 'string', default: '', description: 'Text before each value.', group: 'Content', control: { type: 'text' } },
+    { name: 'valueSuffix', type: 'string', default: '', description: 'Text after each value.', group: 'Content', control: { type: 'text' } },
+    { name: 'showAxis', type: 'boolean', default: false, description: 'Draws the line the bars start from.', group: 'Look', control: { type: 'switch' } },
+    { name: 'duration', type: 'number', default: 105, description: 'Length of the scene in frames.', group: 'Timing', control: { type: 'slider', min: 60, max: 300, step: 5, unit: 'f' } },
+    { name: 'stagger', type: 'number', default: 5, description: 'Frames between one bar and the next.', group: 'Timing', control: { type: 'slider', min: 0, max: 20, step: 1, unit: 'f' } },
+    { name: 'growFrames', type: 'number', default: 24, description: 'How long one bar takes to grow.', group: 'Timing', control: { type: 'slider', min: 4, max: 60, step: 1, unit: 'f' } },
+    { name: 'theme', type: "'paper' | 'navy' | 'ink' | 'mint' | 'white'", default: 'paper', description: 'Background, text and line colors of the scene.', group: 'Look', control: { type: 'theme' } },
+    { name: 'barColor', type: 'string', default: '#8d99a8', description: 'Color of the bars.', group: 'Look', control: { type: 'color' } },
+    { name: 'highlightColor', type: 'string', default: '#1e88ff', description: 'Color of the picked bar and its value.', group: 'Look', control: { type: 'color' } },
+  ],
+  prompt:
+    'Add the PixiKit video scene "video-bar-ladder" to this Remotion project, 105 frames at 30 fps. Give the rows in labels and values, in the same order, and name the row to pick out in highlightLabel.',
+  free: true,
+};

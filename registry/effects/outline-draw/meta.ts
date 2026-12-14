@@ -37,6 +37,7 @@ export const meta: ItemMeta = {
     { name: 'strokeColor', type: 'string', default: '#A78BFA', description: 'Color of the outline.', group: 'Look', control: { type: 'color' } },
     { name: 'fillColor', type: 'string', default: '#ffffff', description: 'Color of the filled letters.', group: 'Look', control: { type: 'color' } },
     { name: 'shadowColor', type: 'string', default: '#A78BFA', description: 'Color of the offset copy.', group: 'Look', control: { type: 'color' } },
+    { name: 'head', type: 'boolean', default: false, description: 'Puts a dot on the tip of the line while each letter is drawn.', group: 'Look', control: { type: 'switch' } },
   ],
   prompt:
     'Add the PixiKit video text effect "video-outline-draw" for one or two heavy words. Keep the text short and the fontSize large so the stroke reads. Use fillMode none for a title that stays as an outline.',

@@ -74,9 +74,9 @@ export const BorderBeam: React.FC<BorderBeamProps> = ({ children, ...p }) => {
       >
         <div style={{ position: 'absolute', inset: -border, padding: border, borderRadius: 'inherit', background: beamOf(p.colors, p.beamSize, angle), ...RING }} />
         {children ?? (
-          <div style={{ height: '100%', boxSizing: 'border-box', display: 'grid', alignContent: 'center', gap: 20 * u, padding: 80 * u }}>
-            <div style={{ fontSize: 50 * u, fontWeight: 600, letterSpacing: '-0.025em', lineHeight: 1.2 }}>{p.title}</div>
-            {p.text ? <div style={{ fontSize: 35 * u, lineHeight: 1.4, opacity: 0.6 }}>{p.text}</div> : null}
+          <div style={{ height: '100%', boxSizing: 'border-box', display: 'grid', alignContent: 'center', gap: 24 * u, padding: 72 * u }}>
+            <div style={{ fontSize: 70 * u, fontWeight: 600, letterSpacing: '-0.025em', lineHeight: 1.2 }}>{p.title}</div>
+            {p.text ? <div style={{ fontSize: 44 * u, lineHeight: 1.4, opacity: 0.6 }}>{p.text}</div> : null}
           </div>
         )}
       </div>
