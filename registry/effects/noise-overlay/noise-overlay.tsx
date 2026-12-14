@@ -16,6 +16,7 @@ export const noiseOverlaySchema = z.object({
   scanlines: z.number().min(0).max(1),
   flicker: z.number().min(0).max(1),
   seed: z.number().min(0).max(100),
+  vignette: z.number().min(0).max(1),
 });
 
 export type NoiseOverlayProps = z.infer<typeof noiseOverlaySchema> & { children?: React.ReactNode };
@@ -32,6 +33,7 @@ export const noiseOverlayDefaults: z.infer<typeof noiseOverlaySchema> = {
   scanlines: 0,
   flicker: 0,
   seed: 0,
+  vignette: 0,
 };
 
 const TILE = 192;
@@ -131,6 +133,7 @@ export const NoiseOverlay: React.FC<NoiseOverlayProps> = ({ children, ...p }) =>
     <AbsoluteFill>
       {children}
       <Canvas2D draw={draw} style={{ mixBlendMode: p.blendMode, opacity: Math.min(1, Math.max(0, p.opacity)) * jump }} />
+      {p.vignette > 0 ? <AbsoluteFill style={{ background: `radial-gradient(ellipse at center, transparent 42%, rgba(0, 0, 0, ${(0.85 * p.vignette).toFixed(3)}) 118%)` }} /> : null}
     </AbsoluteFill>
   );
 };

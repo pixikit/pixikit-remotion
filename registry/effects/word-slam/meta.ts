@@ -1,0 +1,35 @@
+import type { ItemMeta } from '../../types';
+
+export const meta: ItemMeta = {
+  name: 'video-word-slam',
+  title: 'Word slam',
+  description: 'One big word at a time, each one slamming in with a pop. Every few words take the accent color.',
+  kind: 'effect',
+  category: 'captions',
+  access: 'free',
+  order: 6,
+  frames: 70,
+  poster: 33,
+  component: 'WordSlam',
+  free: true,
+  dependencies: ['remotion', 'zod'],
+  registryDependencies: ['video-lib'],
+  files: [{ source: 'word-slam.tsx', target: 'src/pixikit/word-slam.tsx' }],
+  props: [
+    { name: 'words', type: 'string[]', default: ['Plan', 'the', 'whole', 'week', 'in', 'one', 'calendar'], description: 'The words, shown one at a time.', group: 'Content', control: { type: 'list' } },
+    { name: 'framesPerWord', type: 'number', default: 10, description: 'How long each word stays.', group: 'Timing', control: { type: 'slider', min: 3, max: 40, step: 1, unit: 'f' } },
+    { name: 'accentEvery', type: 'number', default: 3, description: 'Every how many words take the accent color. 0 turns it off.', group: 'Look', control: { type: 'slider', min: 0, max: 10, step: 1 } },
+    { name: 'uppercase', type: 'boolean', default: true, description: 'Show the words in capitals.', group: 'Look', control: { type: 'switch' } },
+    { name: 'popInFrames', type: 'number', default: 6, description: 'How many frames the pop takes.', group: 'Timing', control: { type: 'slider', min: 1, max: 20, step: 1, unit: 'f' } },
+    { name: 'popScale', type: 'number', default: 1.16, description: 'How big a word starts before it settles.', group: 'Look', control: { type: 'slider', min: 1, max: 2, step: 0.02, unit: 'x' } },
+    { name: 'tilt', type: 'number', default: 2.5, description: 'How far the words lean, alternating left and right.', group: 'Look', control: { type: 'slider', min: 0, max: 12, step: 0.5, unit: 'deg' } },
+    { name: 'y', type: 'number', default: 62, description: 'Where the word sits, as a percent of the frame height.', group: 'Look', control: { type: 'slider', min: 5, max: 95, step: 1, unit: '%' } },
+    { name: 'fontSize', type: 'number', default: 220, description: 'Word size for a 1080 wide frame. Long words shrink to fit.', group: 'Look', control: { type: 'slider', min: 80, max: 360, step: 4, unit: 'px' } },
+    { name: 'color', type: 'string', default: '#ffffff', description: 'Color of the words.', group: 'Look', control: { type: 'color' } },
+    { name: 'accentColor', type: 'string', default: '#ffd43b', description: 'Color of the accent words.', group: 'Look', control: { type: 'color' } },
+    { name: 'strokeWidth', type: 'number', default: 0, description: 'Outline around the letters. 0 leaves a soft shadow only.', group: 'Look', control: { type: 'slider', min: 0, max: 24, step: 1, unit: 'px' } },
+    { name: 'strokeColor', type: 'string', default: '#0b1220', description: 'Color of the outline.', group: 'Look', control: { type: 'color' } },
+  ],
+  prompt:
+    'Add the PixiKit video caption "video-word-slam" over the clip: <WordSlam {...wordSlamDefaults} words={words} />. Give the sequence words.length * framesPerWord frames. Use it for short, punchy lines; keep words under ten letters.',
+};

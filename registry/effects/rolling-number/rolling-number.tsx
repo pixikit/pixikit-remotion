@@ -14,6 +14,7 @@ export const rollingNumberSchema = z.object({
   easing: zEasing,
   fontSize: z.number().min(16).max(240),
   color: z.string(),
+  settle: z.number().min(0).max(1),
 });
 
 export type RollingNumberProps = z.infer<typeof rollingNumberSchema>;
@@ -28,6 +29,7 @@ export const rollingNumberDefaults: RollingNumberProps = {
   easing: 'easeOutQuart',
   fontSize: 96,
   color: '#ffffff',
+  settle: 0,
 };
 
 type Token = { kind: 'digit'; key: string; digit: number } | { kind: 'text'; key: string; text: string };
@@ -68,7 +70,9 @@ export const RollingNumber: React.FC<RollingNumberProps> = (p) => {
   const before = new Map(tokenize(p.from, p.locale, p.decimals, glyphs).map((token) => [token.key, token]));
   const up = p.value >= p.from;
   const e = progress(frame, p.startFrame, p.rollFrames, p.easing);
-  const size = Math.min(p.fontSize * 2.5 * u, width * 0.14);
+  const past = frame - p.startFrame - p.rollFrames;
+  const spring = p.settle > 0 && past > 0 ? p.settle * 0.45 * Math.exp(-past / 3.5) * Math.sin(past * 1.1) : 0;
+  const size = Math.min(p.fontSize * 2.5 * u, width * 0.24);
 
   return (
     <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center' }}>
@@ -78,7 +82,7 @@ export const RollingNumber: React.FC<RollingNumberProps> = (p) => {
           const old = before.get(token.key);
           const start = started && old?.kind === 'digit' ? old.digit : token.digit;
           const steps = up ? (token.digit - start + 10) % 10 : -((start - token.digit + 10) % 10);
-          const at = start + steps * e;
+          const at = start + steps * e + (steps ? Math.sign(steps) * spring : 0);
           const cell = Math.floor(at);
           const part = at - cell;
           return (

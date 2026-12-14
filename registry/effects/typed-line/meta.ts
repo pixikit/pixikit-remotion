@@ -43,6 +43,7 @@ export const meta: ItemMeta = {
     { name: 'prefixColor', type: 'string', default: '#4da3ff', description: 'Color of the prefix.', group: 'Look', control: { type: 'color' } },
     { name: 'cursorColor', type: 'string', default: '#4da3ff', description: 'Color of the cursor.', group: 'Look', control: { type: 'color' } },
     { name: 'seed', type: 'number', default: 1, description: 'Seed of the random choices. The same seed always renders the same frames.', group: 'Look', control: { type: 'slider', min: 0, max: 999, step: 1 } },
+    { name: 'respectPunctuation', type: 'boolean', default: false, description: 'Waits a beat after a comma and longer after a full stop, the way a person types.', group: 'Timing', control: { type: 'switch' } },
   ],
   prompt:
     'Add the PixiKit video text effect "video-typed-line" for a typed headline. Pass each sentence as one entry of sentences. For a single line that stays, pass one sentence and set loop off. Use typedLineLength(props) for the number of frames one full pass takes.',

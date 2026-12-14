@@ -26,6 +26,7 @@ export const meta: ItemMeta = {
     { name: 'scanlines', type: 'number', default: 0, description: 'Adds rolling horizontal lines, like an old screen, 0 to 1.', group: 'Look', control: { type: 'slider', min: 0, max: 1, step: 0.05 } },
     { name: 'flicker', type: 'number', default: 0, description: 'Makes the grain strength jump a little every step, like a film projector.', group: 'Look', control: { type: 'slider', min: 0, max: 1, step: 0.05 } },
     { name: 'seed', type: 'number', default: 0, description: 'Picks another grain pattern.', group: 'Look', control: { type: 'slider', min: 0, max: 20, step: 0.5 } },
+    { name: 'vignette', type: 'number', default: 0, description: 'Darkens the corners of the frame, like an old lens.', group: 'Look', control: { type: 'slider', min: 0, max: 1, step: 0.01 } },
   ],
   prompt:
     'Lay the PixiKit video overlay "video-noise-overlay" over a shot: <NoiseOverlay {...noiseOverlayDefaults}> with the shot as children. opacity and contrast set the grain; dust, scratches, scanlines and flicker add an old film finish.',

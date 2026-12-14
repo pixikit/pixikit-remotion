@@ -31,6 +31,10 @@ export const meta: ItemMeta = {
     { name: 'curved', type: 'boolean', default: true, description: 'Smooth curve instead of straight segments.', group: 'Look', control: { type: 'switch' } },
     { name: 'gradientFade', type: 'boolean', default: false, description: 'Fills the area under the line with a fading colour.', group: 'Look', control: { type: 'switch' } },
     { name: 'graphLineThickness', type: 'number', default: 3, description: 'Thickness of the line.', group: 'Look', control: { type: 'slider', min: 1, max: 6, step: 0.5, unit: 'px' } },
+    { name: 'endLabel', type: 'string', default: '', description: 'Text shown beside the last point once the line is drawn, such as the latest value.', group: 'Content', control: { type: 'text' } },
+    { name: 'xLabels', type: 'boolean', default: false, description: 'Writes each point label under the chart.', group: 'Look', control: { type: 'switch' } },
+    { name: 'showHead', type: 'boolean', default: false, description: 'Puts a glowing dot on the tip of the line as it draws.', group: 'Look', control: { type: 'switch' } },
+    { name: 'includeZero', type: 'boolean', default: false, description: 'Starts the scale at zero, so the height of the line is true to the numbers.', group: 'Look', control: { type: 'switch' } },
   ],
   prompt:
     'Use the PixiKit video effect "video-trend-line" for a line graph that draws itself: <TrendLine {...trendLineDefaults} data={[{ label: "Mon", value: 120 }, { label: "Tue", value: 96 }]} />. drawFrames times the draw; gradientFade, showDots and the grid props set the look.',

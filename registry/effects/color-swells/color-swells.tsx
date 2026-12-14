@@ -15,6 +15,7 @@ export const colorSwellsSchema = z.object({
   backgroundColor: z.string(),
   seed: z.number().min(0).max(100),
   loopFrames: z.number().int().min(0).max(1800),
+  steps: z.number().int().min(0).max(12),
 });
 
 export type ColorSwellsProps = z.infer<typeof colorSwellsSchema> & { children?: React.ReactNode };
@@ -31,6 +32,7 @@ export const colorSwellsDefaults: z.infer<typeof colorSwellsSchema> = {
   backgroundColor: '#0a0a12',
   seed: 0,
   loopFrames: 0,
+  steps: 0,
 };
 
 const FRAGMENT = `uniform float uT;
@@ -42,6 +44,7 @@ uniform vec3 uColor2;
 uniform float uFrequency;
 uniform float uIntensity;
 uniform float uComplexity;
+uniform float uSteps;
 float hash(vec2 p){
   p=fract(p*vec2(123.34,456.21));
   p+=dot(p,p+45.32);
@@ -85,10 +88,16 @@ void main(){
   float line=exp(-pow((m-0.0)*(5.0+uIntensity*3.0),2.0));
   float inner=smoothstep(0.55,1.0,m);
   vec3 col=mix(uColor1,uColor2,clamp(line*0.9+inner*0.35,0.0,1.0));
-  gl_FragColor=finish(col,max(cover*0.92,line));
+  float alpha=max(cover*0.92,line);
+  if(uSteps>0.5){
+    float band=min(floor(clamp(0.5+0.5*m,0.0,1.0)*(uSteps+1.0)),uSteps);
+    col=mix(uColor1,uColor2,(band-1.0)/max(uSteps-1.0,1.0));
+    alpha=step(0.5,band);
+  }
+  gl_FragColor=finish(col,alpha);
 }`;
 
-export const ColorSwells: React.FC<ColorSwellsProps> = ({ speed, color1, color2, frequency, intensity, complexity, opacity, transparent, backgroundColor, seed, loopFrames, children }) => {
+export const ColorSwells: React.FC<ColorSwellsProps> = ({ speed, color1, color2, frequency, intensity, complexity, opacity, transparent, backgroundColor, seed, loopFrames, steps, children }) => {
   const { fps } = useVideoConfig();
   const bg = cssColor(backgroundColor);
   const c1 = cssColor(color1);
@@ -108,6 +117,7 @@ export const ColorSwells: React.FC<ColorSwellsProps> = ({ speed, color1, color2,
           uFrequency: frequency,
           uIntensity: intensity,
           uComplexity: complexity,
+          uSteps: steps,
         })}
       />
       {children}

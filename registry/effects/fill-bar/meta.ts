@@ -1,0 +1,37 @@
+import type { ItemMeta } from '../../types';
+
+export const meta: ItemMeta = {
+  name: 'video-fill-bar',
+  title: 'Fill bar',
+  description: 'A progress bar that fills to a value with a big number counting along, as one bar or in segments.',
+  kind: 'effect',
+  category: 'numbers',
+  access: 'free',
+  order: 6,
+  frames: 90,
+  poster: 62,
+  component: 'FillBar',
+  free: true,
+  dependencies: ['remotion', 'zod'],
+  registryDependencies: ['video-lib'],
+  files: [{ source: 'fill-bar.tsx', target: 'src/pixikit/fill-bar.tsx' }],
+  props: [
+    { name: 'progress', type: 'number', default: 0.72, description: 'Where the bar ends, from 0 to 1.', group: 'Content', control: { type: 'slider', min: 0, max: 1, step: 0.01 } },
+    { name: 'from', type: 'number', default: 0, description: 'Where the bar starts.', group: 'Content', control: { type: 'slider', min: 0, max: 1, step: 0.01 } },
+    { name: 'frames', type: 'number', default: 60, description: 'How many frames the fill takes. For a bar with no end, the length of one pass.', group: 'Timing', control: { type: 'slider', min: 4, max: 240, step: 1, unit: 'f' } },
+    { name: 'indeterminate', type: 'boolean', default: false, description: 'On, a block keeps passing through the bar and no value shows.', group: 'Look', control: { type: 'switch' } },
+    { name: 'label', type: 'string', default: 'of this week is scheduled', description: 'The line under the number.', group: 'Content', control: { type: 'text' } },
+    { name: 'showValue', type: 'boolean', default: true, description: 'Shows the value as a big percent.', group: 'Look', control: { type: 'switch' } },
+    { name: 'segments', type: 'number', default: 0, description: 'Splits the bar into this many parts. 0 is one bar.', group: 'Look', control: { type: 'slider', min: 0, max: 40, step: 1 } },
+    { name: 'glow', type: 'boolean', default: false, description: 'A soft glow around the filled part.', group: 'Look', control: { type: 'switch' } },
+    { name: 'color', type: 'string', default: '#1e88ff', description: 'Color of the filled part.', group: 'Look', control: { type: 'color' } },
+    { name: 'height', type: 'number', default: 28, description: 'Height of the bar, for a 1080 wide frame.', group: 'Look', control: { type: 'slider', min: 4, max: 120, step: 1, unit: 'px' } },
+    { name: 'delay', type: 'number', default: 8, description: 'Frame the fill starts on.', group: 'Timing', control: { type: 'slider', min: 0, max: 120, step: 1, unit: 'f' } },
+    { name: 'y', type: 'number', default: 44, description: 'Where the centre of the block sits, as a percent of the frame height.', group: 'Look', control: { type: 'slider', min: 5, max: 95, step: 1, unit: '%' } },
+    { name: 'valueSize', type: 'number', default: 380, description: 'Size of the number, for a 1080 wide frame.', group: 'Look', control: { type: 'slider', min: 80, max: 600, step: 4, unit: 'px' } },
+    { name: 'textColor', type: 'string', default: '#ffffff', description: 'Color of the number and the label.', group: 'Look', control: { type: 'color' } },
+    { name: 'trackColor', type: 'string', default: 'rgba(255, 255, 255, 0.14)', description: 'Color of the empty part.', group: 'Look', control: { type: 'color' } },
+  ],
+  prompt:
+    'Add the PixiKit video number effect "video-fill-bar" to show a share or a goal: progress is the end value from 0 to 1, label the line under the number. Use segments for steps, and indeterminate for a wait with no end.',
+};

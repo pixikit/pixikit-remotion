@@ -28,6 +28,7 @@ export const outlineDrawSchema = z.object({
   strokeColor: z.string(),
   fillColor: z.string(),
   shadowColor: z.string(),
+  head: z.boolean(),
 });
 
 export type OutlineDrawProps = z.infer<typeof outlineDrawSchema>;
@@ -55,6 +56,7 @@ export const outlineDrawDefaults: OutlineDrawProps = {
   strokeColor: '#A78BFA',
   fillColor: '#ffffff',
   shadowColor: '#A78BFA',
+  head: false,
 };
 
 const FILL = 13.5;
@@ -117,6 +119,7 @@ export const OutlineDraw: React.FC<OutlineDrawProps> = (p) => {
       set('wipe', { x: p.wipeFrom === 'right' ? x + w * (1 - cut) : x, y: p.wipeFrom === 'bottom' ? top + h * (1 - cut) : top, width: across ? w * cut : w, height: across ? h : h * cut });
       set('fill', { x, y: base }, { opacity: String(p.fillMode === 'fade' ? filled : filled > 0 ? 1 : 0) });
       set('shadow', { x, y: base }, { opacity: String(filled * 0.55), transform: `translate(${0.045 * filled}em, ${0.06 * filled}em)` });
+      set('head', { x, y: base }, { opacity: drawn > 0 && drawn < 1 ? '1' : '0', strokeDasharray: `0.1 ${length * 2}`, strokeDashoffset: String(-length * drawn) });
       const keep = p.marching || p.fillMode === 'none';
       set('stroke', { x, y: base }, { opacity: String(drawn <= 0 ? 0 : keep ? 1 : 1 - filled), strokeDashoffset: settled && p.marching && dash ? String(-((local - total) / 30) * 28 * u) : '' });
     });
@@ -173,6 +176,11 @@ export const OutlineDraw: React.FC<OutlineDrawProps> = (p) => {
                 >
                   {char}
                 </text>
+                {p.head ? (
+                  <text data-head="" fill="none" stroke={p.strokeColor} strokeWidth={p.strokeWidth * 2.6 * u} strokeLinecap="round" style={{ opacity: 0 }}>
+                    {char}
+                  </text>
+                ) : null}
               </g>
             );
           })}

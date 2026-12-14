@@ -26,6 +26,7 @@ export const meta: ItemMeta = {
     { name: 'backgroundColor', type: 'string', default: '#0a0a12', description: 'Colour behind the bands when transparent is off.', group: 'Look', control: { type: 'color' } },
     { name: 'seed', type: 'number', default: 0, description: 'Starts the swells from another moment of their motion.', group: 'Look', control: { type: 'slider', min: 0, max: 20, step: 0.5 } },
     { name: 'loopFrames', type: 'number', default: 0, description: 'Makes the motion repeat exactly every this many frames. 0 leaves it free.', group: 'Timing', control: { type: 'slider', min: 0, max: 600, step: 30, unit: 'f' } },
+    { name: 'steps', type: 'number', default: 0, description: 'Cuts the blend into this many flat colour bands. 0 keeps it smooth.', group: 'Look', control: { type: 'slider', min: 0, max: 12, step: 1 } },
   ],
   prompt:
     'Put the PixiKit video background "video-color-swells" behind the scene content: <ColorSwells {...colorSwellsDefaults}> with the content as children. color1 is the band colour and color2 the highlight between bands; frequency, complexity and intensity shape the swells and speed sets the drift. Render with --gl=angle.',
